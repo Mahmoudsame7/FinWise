@@ -1,11 +1,14 @@
 export  type Transaction = {
     id:string
     amount: number;
-    category: string;
-    name: string;
-    income?: boolean;
-    date?: string;
-    time?: string;
+    category: {id:number,title:string};
+    title: string;
+    type: string;
+    transactionTime: string;
+    note?: string;
+    // The API may send the account as an id, an object, or not at all.
+    accountId?: string;
+    account?: {id:string, name?:string};
 }
 
 

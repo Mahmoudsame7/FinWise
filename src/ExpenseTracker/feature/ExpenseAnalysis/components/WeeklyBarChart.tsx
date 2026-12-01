@@ -1,9 +1,9 @@
 import { BarChart } from "react-native-gifted-charts";
 import { WINDOW_WIDTH } from "../../../utilities/Constants";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
-import Colors from "../../../utilities/Colors";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
+import { useColors } from "../../../utilities/Colors";
 type WeeklyBarChartProps = {
-  data: object[]
+  data?: object[]
 }
 function WeeklyBarChart({data}:WeeklyBarChartProps) {
     // const barData = [

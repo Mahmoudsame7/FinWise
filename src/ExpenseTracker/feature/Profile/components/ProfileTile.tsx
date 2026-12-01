@@ -1,7 +1,7 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import ProfileSvg from "../../../assets/svg/ProfileSvg"
-import Colors from "../../../utilities/Colors"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
+import { useColors } from "../../../utilities/Colors";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import { ArrowRight, ArrowRight2 } from "iconsax-react-nativejs"
 
 type ProfileTileProps = {
@@ -9,9 +9,13 @@ type ProfileTileProps = {
     iconComponent: React.ReactNode,
     onPress?: ()=>void
     hasArrow?:boolean,
-    iconContainerStyle?:object
+    iconContainerStyle?:object,
+    // Shown on the right instead of the arrow (e.g. a Switch).
+    rightComponent?: React.ReactNode,
 }
-function ProfileTile({title,iconComponent,onPress,hasArrow=false,iconContainerStyle}:ProfileTileProps) {
+function ProfileTile({title,iconComponent,onPress,hasArrow=false,iconContainerStyle,rightComponent}:ProfileTileProps) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
     return (
         <TouchableOpacity onPress={onPress} style={{ flexDirection: 'row',justifyContent:'space-between', alignItems: 'center', marginVertical: 15 }}>
             <View style={{flexDirection:'row',alignItems:'center'}}>
@@ -20,7 +24,7 @@ function ProfileTile({title,iconComponent,onPress,hasArrow=false,iconContainerSt
                 </View>
                 <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 20 }}>{title}</Text>
             </View>
-            <ArrowRight2 size={20}  color={"black"}/>
+            {rightComponent ?? <ArrowRight2 size={20}  color={Colors.Text}/>}
         </TouchableOpacity>
     )
 }

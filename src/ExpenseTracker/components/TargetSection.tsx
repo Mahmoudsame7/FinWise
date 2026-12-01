@@ -1,11 +1,12 @@
 import { Text, View } from "react-native"
-import { GlobalStyles } from "../utilities/GlobalStyles"
-import Colors from "../utilities/Colors"
+import { useGlobalStyles } from "../utilities/GlobalStyles";
+import { useColors } from "../utilities/Colors";
 import Svg, { Circle } from "react-native-svg";
 import TargetProgress from "./TargetProgress";
 import ProgressView from "./ProgressView";
 
 function TargetSection() {
+    const GlobalStyles = useGlobalStyles();
 
 
 

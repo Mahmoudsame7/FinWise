@@ -1,8 +1,8 @@
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
 import Screen from "../../../components/Screen"
 import IncomeSvg from "../../../assets/svg/IncomeSvg"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
-import Colors from "../../../utilities/Colors"
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
+import { useColors } from "../../../utilities/Colors";
 import ExpensesSvg from "../../../assets/svg/ExpensesSvg"
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants"
 import CheckSvg from "../../../assets/svg/CheckSvg"
@@ -23,6 +23,8 @@ type Props = CompositeScreenProps<
 >;
 
 function SavingCategoriesScreen({navigation}:Props){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
     const [modalVisible,setModalVisible] = useState(false)
     const [newCategory,setNewCategory] = useState<string | null>(null)

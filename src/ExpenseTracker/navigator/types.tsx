@@ -1,7 +1,11 @@
+import { Transaction } from "../feature/Notifications/types/types";
+
 export type MainTabParamList = {
   BottomTabs: undefined;
   BoardingStack: undefined;
   Notifications: undefined;
+  AddTransaction:undefined;
+  ManageTransaction: { transaction: Transaction };
 }
 
 export type RootTabParamList = {
@@ -18,13 +22,15 @@ export type BoardingParamList = {
   WelcomeScreen: undefined;
   LoginScreen: undefined;
   SignUpScreen: undefined;
+  AccountScreen:undefined;
   ForgotPasswordScreen: undefined;
-  // Notifications: undefined
+  Notifications: undefined
 };
 
 
 export type HomeParamList = {
   Home: undefined;
+  AccountsSheet:undefined;
   // Notifications: undefined
 };
 
@@ -45,7 +51,7 @@ export type ProfileParamList = {
 
 export type CategoriesParamList = {
   Categories: undefined;
-  CategoryExpenses: {title: string};
+  CategoryExpenses: {title: string,id:string};
   AddExpense: undefined;
   AddSaving: undefined;
   SavingCategories: undefined;

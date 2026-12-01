@@ -40,7 +40,7 @@ export const GenerateYearExpenses = (() => {
   const expenses = [];
   let id = 1;
 
-  const start = new Date("2026-08-01");
+  const start = new Date("2026-09-01");
   const end = new Date();
 
   for (
@@ -58,8 +58,9 @@ export const GenerateYearExpenses = (() => {
         category: "Salary",
         amount: 4000,
         income: true,
-        date: current.toISOString().split("T")[0],
-        time: "09:00",
+        transactionTime: current.toISOString()
+        // date: current.toISOString().split("T")[0],
+        // time: "09:00",
       });
     }
 
@@ -71,8 +72,9 @@ export const GenerateYearExpenses = (() => {
         category: "Rent",
         amount: 1000,
         income: false,
-        date: current.toISOString().split("T")[0],
-        time: "10:00",
+        transactionTime: current.toISOString()
+        // date: current.toISOString().split("T")[0],
+        // time: "10:00",
       });
     }
 
@@ -91,8 +93,9 @@ export const GenerateYearExpenses = (() => {
         category: template.category,
         amount: randomAmount(template.min, template.max),
         income: false,
-        date: current.toISOString().split("T")[0],
-        time: randomTime(),
+        transactionTime: current.toISOString()
+        // date: current.toISOString().split("T")[0],
+        // time: randomTime(),
       });
     }
   }

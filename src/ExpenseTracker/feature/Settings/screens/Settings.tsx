@@ -1,6 +1,6 @@
 import { View } from "react-native"
 import Screen from "../../../components/Screen"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import { MainTabParamList, ProfileParamList, SettingsParamList } from "../../../navigator/types";
 import { CompositeScreenProps } from '@react-navigation/native';
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -17,6 +17,7 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function Settings({navigation}:Props){
+    const Colors = useColors();
     return (
         <Screen title="Settings" onBack={() => { navigation.goBack() }} onNotificationPress={() => { navigation.navigate('Notifications') }}>
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: WINDOW_HEIGHT*0.02,paddingHorizontal:WINDOW_WIDTH*0.1, marginTop: 20 }}>

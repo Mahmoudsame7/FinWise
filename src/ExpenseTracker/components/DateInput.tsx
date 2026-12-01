@@ -1,6 +1,6 @@
 import { Platform, Text, TouchableOpacity, View } from "react-native"
-import { GlobalStyles } from "../utilities/GlobalStyles";
-import Colors from "../utilities/Colors";
+import { useGlobalStyles } from "../utilities/GlobalStyles";
+import { useColors } from "../utilities/Colors";
 import CalendarSvg from "../assets/svg/CalendarSvg";
 import DateTimePicker, {
     DateTimePickerEvent,
@@ -14,6 +14,8 @@ type DateInputProps = {
     setDate: (date:Date)=>void
 }
 function DateInput({date,setDate}:DateInputProps) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
     const [show, setShow] = useState(false);
      const onChange = (

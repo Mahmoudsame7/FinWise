@@ -1,10 +1,12 @@
 import LottieView from "lottie-react-native"
 import { Text, View } from "react-native"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
-import Colors from "../../../utilities/Colors"
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
+import { useColors } from "../../../utilities/Colors";
 import { useExpenseStore } from "../../../context/useTransactionStore"
 
 function SplashScreen(){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
     const {initialize,expenses,initializeApp} = useExpenseStore()
 

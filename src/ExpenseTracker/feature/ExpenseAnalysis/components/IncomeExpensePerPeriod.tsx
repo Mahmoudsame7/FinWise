@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 import IncomeSvg from "../../../assets/svg/IncomeSvg";
-import Colors from "../../../utilities/Colors";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { useColors } from "../../../utilities/Colors";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import ExpensesSvg from "../../../assets/svg/ExpensesSvg";
 
 type IncomeExpensePerPeriodProps = {
@@ -9,6 +9,8 @@ type IncomeExpensePerPeriodProps = {
     expense?: string
 }
 function IncomeExpensePerPeriod({ income, expense }: IncomeExpensePerPeriodProps) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
     return (
         <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginHorizontal: 40, marginTop: 30 }}>
             <View style={{ alignItems: 'center' }}>

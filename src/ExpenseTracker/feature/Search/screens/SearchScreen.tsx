@@ -2,10 +2,10 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack"
 import Screen from "../../../components/Screen"
 import { AnalysisParamList, MainTabParamList } from "../../../navigator/types"
 import { CompositeScreenProps } from '@react-navigation/native';
-import { FlatList, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, FlatList, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants";
-import Colors from "../../../utilities/Colors";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { useColors } from "../../../utilities/Colors";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import CalendarSvg from "../../../assets/svg/CalendarSvg";
 import { CategoriesData } from "../../../data/CategoriesData";
@@ -23,6 +23,12 @@ import CategoriesDropdown from "../../../components/CategoriesDropdown";
 import FormField from "../../../components/FormField";
 import { searchTransaction } from "../../../utilities/TransactionHelpers";
 import { useExpenseStore } from "../../../context/useTransactionStore";
+import { useCategories } from "../../../hooks/useCategories";
+import { useSearchTransactions } from "../hooks/useSearchTransactions";
+import { TransactionType } from "../../../types/Account";
+import { QueryClient } from "@tanstack/react-query";
+import EmptyState from "../../../components/EmptyState";
+import SearchSvg from "../../../assets/svg/SearchSvg";
 
 
 type Props = CompositeScreenProps<
@@ -30,12 +36,17 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function SearchScreen({ navigation }: Props) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
-    const {expenses} = useExpenseStore()
+    const queryClient = new QueryClient()
+   
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
-    const [reportChoice, setReportChoice] = useState<string | null>(null)
+    const [reportChoice, setReportChoice] = useState<TransactionType | null>(null)
     const [searchTerm,setSearchTerm] = useState<string | undefined>(undefined)
+    // Becomes true the first time the user presses Search; picks which empty state to show.
+    const [hasSearched, setHasSearched] = useState(false)
 
     const onChange = (
         event: DateTimePickerEvent,
@@ -54,26 +65,90 @@ function SearchScreen({ navigation }: Props) {
         }
     };
     const [showList, setShowList] = useState(false);
-    const [selectedCategory, setSelectedCategory] = useState<{ id: number, name: string } | null>(null);
-    const [data,setData] = useState<any []>([])
+    const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
+    // const [data,setData] = useState<any []>([])
     const caretRotation = useSharedValue(0)
 
     const animatedCaret = useAnimatedStyle(() => ({
         transform: [{ rotateX: `${caretRotation.value}deg` }],
     }));
+
+    const{data:categories,isLoading:categoriesLoading,isError:categoriesError} = useCategories()
+    const {
+  data,
+  refetch,
+  isFetching,
+  isLoading,
+  hasNextPage,
+  fetchNextPage,
+  isFetchingNextPage,
+} = useSearchTransactions(
+  null,
+  reportChoice,
+  selectedCategory?.id,
+  date.toISOString().split('T')[0],
+  searchTerm
+);
+    
     useEffect(() => {
         caretRotation.value = withTiming(
             showList == true ? 180 : 0, { duration: 300 }
         )
     }, [showList])
 
-    const search = useCallback(()=>{
-        let data = searchTransaction(expenses,searchTerm,selectedCategory?.name,date,reportChoice)
-        setData(data)
-    },[expenses,searchTerm,selectedCategory,date,reportChoice])
-    // const data = useMemo(()=>{
-    //     return searchTransaction(expenses,searchTerm,selectedCategory?.name,date,reportChoice)
-    // },[expenses,searchTerm,selectedCategory,date,reportChoice])
+
+    const [isRefreshing, setIsRefreshing] = useState(false);
+
+
+
+
+
+  const handleRefresh = useCallback(async () => {
+    setIsRefreshing(true);
+
+    try {
+        await queryClient.resetQueries({
+            queryKey: [
+                'search-transactions',
+                null,
+                reportChoice,
+                selectedCategory?.id,
+                date.toISOString().split('T')[0],
+                searchTerm,
+            ],
+        });
+        refetch()
+    } finally {
+        setIsRefreshing(false);
+    }
+}, [
+    queryClient,
+    reportChoice,
+    selectedCategory?.id,
+    date,
+    searchTerm,
+    refetch
+]);
+    
+   const handleOnEndReached = useCallback(() => {
+        if (hasNextPage && !isFetchingNextPage) {
+            fetchNextPage();
+        }
+    }, [hasNextPage, isFetchingNextPage]);
+
+  const ListFooter = useMemo(() => {
+        if (!isFetchingNextPage) return null;
+        return (
+            <View style={{ paddingVertical: 20 }}>
+                <ActivityIndicator size="large" color={Colors.MainGreen} />
+            </View>
+        );
+    }, [isFetchingNextPage]);
+
+    const handleSearch = () => {
+        setHasSearched(true);
+        refetch();
+    };
 
     return (
         <Screen title="Search" onBack={() => { navigation.goBack() }} onNotificationPress={() => { navigation.navigate('Notifications') }}>
@@ -85,12 +160,21 @@ function SearchScreen({ navigation }: Props) {
             />
 
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
-                <ScrollView contentContainerStyle={{ paddingBottom: WINDOW_HEIGHT * 0.1 + 20 }}>
-                    <View style={{ gap: 20,width: WINDOW_WIDTH - 40,alignSelf:'center' }}>
-                        <FormField  fieldType="Dropdown" value={selectedCategory} setValue={setSelectedCategory} title="Categories"/>
+                {/* <ScrollView contentContainerStyle={{ flexGrow:1,paddingBottom: WINDOW_HEIGHT * 0.1 + 20 }}> */}
+                    {categoriesLoading ? 
+                    <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+                    <ActivityIndicator size={20} color={Colors.MainGreen}/>
+                    </View>:
+                    <View style={{ flex:1,marginBottom:WINDOW_HEIGHT * 0.1 + 10,gap: 20,width: WINDOW_WIDTH - 40,alignSelf:'center' }}>
+                        
+                        <FormField dropdownData={categories} dropdownValueKey="title"  fieldType="Dropdown" value={selectedCategory} onChange={setSelectedCategory} title="Categories"/>
 
 
-                        <FormField  fieldType="Date" value={date} setValue={setDate} title="Date"/>
+                        <FormField  
+                        fieldType="Date" 
+                        value={date} 
+                        onChange={setDate} 
+                        title="Date"/>
 
 
                         <View style={{ gap: 10 }}>
@@ -102,7 +186,7 @@ function SearchScreen({ navigation }: Props) {
                                             if (reportChoice == 'income') {
                                                 setReportChoice(null)
                                             } else {
-                                                setReportChoice('income')
+                                                setReportChoice(TransactionType.INCOME)
                                             }
                                         }} style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1, borderColor: Colors.MainGreen, backgroundColor: reportChoice == 'income' ? Colors.MainGreen : 'transparent' }} />
                                     </View>
@@ -116,7 +200,7 @@ function SearchScreen({ navigation }: Props) {
                                                 if (reportChoice == 'expense') {
                                                     setReportChoice(null)
                                                 } else {
-                                                    setReportChoice('expense')
+                                                    setReportChoice(TransactionType.EXPENSE)
                                                 }
                                             }}
                                             style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1, borderColor: Colors.MainGreen, backgroundColor: reportChoice == 'expense' ? Colors.MainGreen : 'transparent' }} />
@@ -128,29 +212,60 @@ function SearchScreen({ navigation }: Props) {
                         </View>
 
 
-                        <TouchableOpacity onPress={()=>search()} style={{ height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20,paddingHorizontal:5 }}>
+                        <TouchableOpacity onPress={handleSearch} style={{ height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20,paddingHorizontal:5 }}>
                             <Text style={{ ...GlobalStyles.textMedium15 }}>Search</Text>
                         </TouchableOpacity>
 
 
-                        <FlatList
-                            data={
-                                // [
-                                //     { id: '3', name: 'Salary', category: 'Salary',amount: 4000.00, income: true,date:'2026-07-12' },
-                                //     { id: '4', name: 'Rent', category: 'Rent',amount: 1000.00, income: false,date:'2026-07-12' },
-                                //     { id: '5', name: 'Medicine', category: 'Medicine',amount: 300.00, income: false,date:'2026-07-12' }
-                                // ]
-                                data
-                            }
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <TransactionCard transaction={item} containerStyle={{backgroundColor:Colors.LightGreen,paddingVertical:15,paddingHorizontal:10,borderRadius:20}} hasPeriod={false}/>
-                                )
-                            }}
+                        {isLoading ? 
+                        <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+                            <ActivityIndicator size={30} color={Colors.MainGreen}/>
+                        </View>
+                        :
+                            <FlatList
+                                
+                                refreshing={isRefreshing}
+                                onRefresh={handleRefresh}
+                                onEndReached={handleOnEndReached}
+                                onEndReachedThreshold={0.3}
+                                ListFooterComponent={ListFooter}
+                                ListEmptyComponent={
+                                    hasSearched ? (
+                                        // Searched, but nothing matched.
+                                        <EmptyState
+                                            icon={<SearchSvg width={36} height={36} />}
+                                            title="No matching transactions"
+                                            message="Try a different category, date, report type or search term."
+                                        />
+                                    ) : (
+                                        // Before the first search: invite the user to search.
+                                        <EmptyState
+                                            icon={<SearchSvg width={36} height={36} />}
+                                            title="Find any transaction"
+                                            message="Pick a category, date or report type, then tap Search to see exactly where your money went."
+                                        />
+                                    )
+                                }
+                                contentContainerStyle={{ flexGrow: 1 }} // lets the empty state fill and center
+                                keyExtractor={(item) => item.id}
+                                data={
+                                    
+                                data?.pages.flatMap(page => page.data) ?? []
+                                }
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <TransactionCard transaction={item} containerStyle={{backgroundColor:Colors.LightGreen,paddingVertical:15,paddingHorizontal:10,borderRadius:20}} hasPeriod={false} isSearch={true}/>
+                                    )
+                                }}
 
-                        />
+                            />
+
+                        
+                     
+                        }
                     </View>
-                </ScrollView>
+                    }
+                {/* </ScrollView> */}
 
             </View>
 

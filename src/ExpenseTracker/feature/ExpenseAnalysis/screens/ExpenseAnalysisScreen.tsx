@@ -1,7 +1,7 @@
-import { ScrollView, Text, View } from "react-native";
-import Colors from "../../../utilities/Colors";
+import { ActivityIndicator, ScrollView, Text, View } from "react-native";
+import { useColors } from "../../../utilities/Colors";
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import IncomeSvg from "../../../assets/svg/IncomeSvg";
 import CheckSvg from "../../../assets/svg/CheckSvg";
 import { useMemo, useState } from "react";
@@ -16,41 +16,146 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import Screen from "../../../components/Screen";
 import { generateDailyBarData, generateMonthlyBarData, generateWeeklyBarData, generateYearlyBarData, getTotalIncome, getTotalTransactions } from "../../../utilities/TransactionHelpers";
 import { useExpenseStore } from "../../../context/useTransactionStore";
+import { useTransactionsSummary } from "../hooks/useTransactionsSummary";
+import { useSummary } from "../../../hooks/useSummary";
+
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<AnalysisParamList, "Analysis">,
   NativeStackScreenProps<MainTabParamList>
 >;
 function ExpenseAnalysisScreen({ navigation }: Props) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
   const [timespan, setTimespan] = useState('daily')
-  const {expenses} = useExpenseStore()
 
+  const {data:summary,isError,isLoading} = useTransactionsSummary(timespan)
+  const {data:totalSummary , error, isLoading:totalSummaryLoading} = useSummary()
+    let formattedSummary;
 
-   const totalIncome = useMemo(()=>{
+    if(!isLoading){
+     if(timespan == 'daily'){
+     formattedSummary = summary.flatMap((item:any)=>[
+      {
+        
+      value: Number(item.total_income),
+      label: item.day,
+      spacing: 3,
+      labelWidth: 30,
+      labelTextStyle: { ...GlobalStyles.textRegular12,
+        color: "gray",
+        width: (WINDOW_WIDTH - 120) / 9,
+        marginHorizontal: -8,
+        
+      },
+      frontColor: Colors.MainGreen,
+    
+      } ,
+
+      {
+      value: Number(item.total_expense),
+      frontColor: Colors.OceanBlue,
+      },
+      ])
+    }
+    else if(timespan == 'weekly'){
+      formattedSummary = summary.flatMap((item:any)=>[
+      
+        
+      {
+      value: Number((item.total_income/1000).toFixed(2)),
+      label: item.week_name,
+      spacing: 3,
+      labelWidth: 30,
+      labelTextStyle: { ...GlobalStyles.textRegular12,
+        color:'gray',
+        width:(WINDOW_WIDTH*0.7)/4, //100,
+        marginHorizontal:-(WINDOW_WIDTH*0.7)/4/3, //100,
+        
+      },
+      frontColor: Colors.MainGreen,
+    },
+    {
+      value: Number((item.total_expense/1000).toFixed(2)),
+      frontColor: Colors.OceanBlue,
+    },
+      ])
+    }
+    else if(timespan == 'monthly'){
+      formattedSummary = summary.flatMap((item:any)=>[
+      
+        
+      {
+      value: Number((item.total_income/1000).toFixed(2)),
+      label: item.month_name,
+      spacing: 3,
+      labelWidth: 30,
+      labelTextStyle: { ...GlobalStyles.textRegular12,
+        color: "gray",
+        width: (WINDOW_WIDTH-120)/10,
+        marginHorizontal: -6,
+        
+      },
+      frontColor: Colors.MainGreen,
+    },
+    {
+      value: Number((item.total_expense/1000).toFixed(2)),
+      frontColor: Colors.OceanBlue,
+    },
+      ])
+    }
+    else if(timespan == 'yearly'){
+       formattedSummary = summary.flatMap((item:any)=>[
+      
+        
+     {
+      value: Number((item.total_income/1000).toFixed(2)),
+      label: item.year,
+      spacing: 3,
+      labelWidth: 40,
+      labelTextStyle: { ...GlobalStyles.textRegular12,
+        color: "gray",
+        // width: (WINDOW_WIDTH - 120) / Math.max(years.length, 1),
+        // marginHorizontal: -6,
+        width:(WINDOW_WIDTH-120)/6,
+        marginHorizontal: -10,
+        
+      },
+      frontColor: Colors.MainGreen,
+    },
+    {
+      value: Number((item.total_expense/1000).toFixed(2)),
+      frontColor: Colors.OceanBlue,
+    },
+      ])
+    }
+  }
+
+  // const totalIncome = useMemo(()=>{
    
-      return getTotalIncome(expenses).toFixed(2)
-    },[expenses])
+  //     return getTotalIncome(expenses).toFixed(2)
+  //   },[expenses])
   
   
   
-     const totalExpenses = useMemo(()=>{
-      return getTotalTransactions(expenses).toFixed(2)
-    },[expenses])
+  //    const totalExpenses = useMemo(()=>{
+  //     return getTotalTransactions(expenses).toFixed(2)
+  //   },[expenses])
 
 
    
     
-        const barData = useMemo(()=>{
-          if(timespan == 'daily'){
-          return generateDailyBarData(expenses)
-          }else if(timespan == 'weekly'){
-            return generateWeeklyBarData(expenses)
-          }else if(timespan == 'monthly'){
-            return generateMonthlyBarData(expenses)
-          }else if(timespan == 'yearly'){
-            return generateYearlyBarData(expenses)
-          }
-        },[expenses,timespan])
+        // const barData = useMemo(()=>{
+        //   if(timespan == 'daily'){
+        //   return generateDailyBarData(expenses)
+        //   }else if(timespan == 'weekly'){
+        //     return generateWeeklyBarData(expenses)
+        //   }else if(timespan == 'monthly'){
+        //     return generateMonthlyBarData(expenses)
+        //   }else if(timespan == 'yearly'){
+        //     return generateYearlyBarData(expenses)
+        //   }
+        // },[expenses,timespan])
 
   return (
     <Screen title="Analysis" onBack={() => navigation.goBack()} onNotificationPress={() => { navigation.navigate('Notifications') }}>
@@ -61,7 +166,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
             <IncomeSvg />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
-          <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${totalIncome}</Text>
+          {totalSummaryLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${totalSummary.totalBalance}</Text>}
         </View>
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
@@ -69,7 +174,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
             <ExpensesSvg />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
-          <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${totalExpenses}</Text>
+          {totalSummaryLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${totalSummary.totalExpense}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
@@ -84,15 +189,27 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
       </View>
 
       <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
-        <ScrollView contentContainerStyle={{ paddingBottom: WINDOW_HEIGHT * 0.1 + 20 }}>
+        <ScrollView contentContainerStyle={{ flexGrow:1,paddingBottom: WINDOW_HEIGHT * 0.1 + 20 }}>
           <TimePeriodTab periods={['daily', 'weekly', 'monthly', 'yearly']} timespan={timespan} setTimespan={setTimespan}  />
 
-          <PeriodAnalysisChart data={barData!.data} timespan={timespan} onSearchPress={()=>{navigation.navigate('Search')}}/>
+          {isLoading ? 
+          <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+            <ActivityIndicator size={100}  color={Colors.MainGreen}/> 
+          </View>
+          :
+          <View>
+            <PeriodAnalysisChart 
+            data={formattedSummary} 
+            timespan={timespan} 
+            onSearchPress={()=>{navigation.navigate('Search')}}/>
+            
 
-          <IncomeExpensePerPeriod income={barData!.totalIncome.toFixed(2)} expense={barData!.totalExpense.toFixed(2)}/>
-
+          
+            <IncomeExpensePerPeriod income={summary[0].period_total_income} expense={summary[0].period_total_expense}/>
+          </View>
+          }
           {/* target section */}
-          <TargetSection />
+          {/* <TargetSection /> */}
 
 
         </ScrollView>

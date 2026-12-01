@@ -1,6 +1,6 @@
-import { ScrollView, Text, TouchableOpacity, View } from "react-native"
-import Colors from "../../../utilities/Colors"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
+import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native"
+import { useColors } from "../../../utilities/Colors";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants"
 import IncomeSvg from "../../../assets/svg/IncomeSvg"
@@ -13,35 +13,40 @@ import Screen from "../../../components/Screen";
 import { useEffect, useMemo, useState } from "react"
 import { useExpenseStore } from "../../../context/useTransactionStore"
 import { getBalance, getTotalIncome, getTotalTransactions, groupTransactionsByMonth } from "../../../utilities/TransactionHelpers"
+import { useSummary } from "../../../hooks/useSummary"
+import { TransactionType } from "../../../types/Account"
 
 type Props = CompositeScreenProps<
     NativeStackScreenProps<TransactionsParamList, "Transactions">,
     NativeStackScreenProps<MainTabParamList>
 >;
 function TransactionScreen({ navigation }: Props) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
     const { expenses } = useExpenseStore()
 
-    const [transactionType, setTransactionType] = useState<string | null>(null)
+    const {data:summary , error, isLoading} = useSummary()
+    const [transactionType, setTransactionType] = useState<TransactionType | null>(null)
   
 
-    const sections = useMemo(() => {
-        return groupTransactionsByMonth(expenses,transactionType)
-    }, [expenses,transactionType])
+    // const sections = useMemo(() => {
+    //     return groupTransactionsByMonth(expenses,transactionType)
+    // }, [expenses,transactionType])
 
-    const totalIncome = useMemo(() => {
-        return getTotalIncome(expenses).toFixed(2)
-    }, [expenses])
-
-
-
-    const totalExpenses = useMemo(() => {
-        return getTotalTransactions(expenses).toFixed(2)
-    }, [expenses])
+    // const totalIncome = useMemo(() => {
+    //     return getTotalIncome(expenses).toFixed(2)
+    // }, [expenses])
 
 
-    const totalBalance = useMemo(() => {
-        return getBalance(expenses).toFixed(2)
-    }, [expenses])
+
+    // const totalExpenses = useMemo(() => {
+    //     return getTotalTransactions(expenses).toFixed(2)
+    // }, [expenses])
+
+
+    // const totalBalance = useMemo(() => {
+    //     return getBalance(expenses).toFixed(2)
+    // }, [expenses])
 
 
     // useEffect(() => {
@@ -53,7 +58,7 @@ function TransactionScreen({ navigation }: Props) {
 
             <View style={{ width: WINDOW_WIDTH - 40, backgroundColor: Colors.HoneyDew, borderRadius: 14, height: 75, alignSelf: 'center', marginTop: 20, justifyContent: 'center', alignItems: 'center' }}>
                 <Text style={{ ...GlobalStyles.textMedium15 }}>Total Balance</Text>
-                <Text style={{ ...GlobalStyles.textBold24, color: 'black' }}>${totalBalance}</Text>
+                {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'black' }}>${summary.totalBalance}</Text>}
             </View>
             <View style={{ width: WINDOW_WIDTH - 40, flexDirection: 'row', alignSelf: 'center', gap: 15, marginTop: 15 }}>
                 <TouchableOpacity onPress={() => {
@@ -61,13 +66,13 @@ function TransactionScreen({ navigation }: Props) {
                         setTransactionType(null)
                     }
                     else{
-                        setTransactionType('income')
+                        setTransactionType(TransactionType.INCOME)
                     }   
                 }
                 } style={{ flex: 1, backgroundColor: transactionType == 'income' ? Colors.OceanBlue : Colors.HoneyDew, borderRadius: 14, height: 100, justifyContent: 'center', alignItems: 'center' }}>
                     <IncomeSvg color={transactionType == 'income' ? 'white':Colors.MainGreen} width={25} height={25} />
                     <Text style={{ ...GlobalStyles.textMedium15, color: transactionType == 'income' ? 'white' : 'black' }}>Income</Text>
-                    <Text style={{ ...GlobalStyles.textSemiBold20, color: transactionType == 'income' ? 'white' : 'black' }}>${totalIncome}</Text>
+                    {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textSemiBold20, color: transactionType == 'income' ? 'white' : 'black' }}>${summary.totalIncome}</Text>}
                 </TouchableOpacity>
                 <TouchableOpacity
                     onPress={() => {
@@ -75,20 +80,22 @@ function TransactionScreen({ navigation }: Props) {
                         setTransactionType(null)
                     }
                     else{
-                        setTransactionType('expense')
+                        setTransactionType(TransactionType.EXPENSE)
                     } 
                     }}
                     style={{ flex: 1, backgroundColor: transactionType == 'expense' ? Colors.OceanBlue : Colors.HoneyDew, borderRadius: 14, height: 100, justifyContent: 'center', alignItems: 'center' }}>
                     <ExpensesSvg color={transactionType == 'expense' ? 'white' : Colors.OceanBlue} width={25} height={25} />
                     <Text style={{ ...GlobalStyles.textMedium15, color: transactionType == 'expense' ? 'white' : 'black' }}>Expense</Text>
-                    <Text style={{ ...GlobalStyles.textSemiBold20, color: transactionType == 'expense' ? 'white' : Colors.OceanBlue }}>${totalExpenses}</Text>
+                    {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textSemiBold20, color: transactionType == 'expense' ? 'white' : Colors.OceanBlue }}>${summary.totalExpense}</Text>}
                 </TouchableOpacity>
             </View>
 
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
                 <View style={{flex:1}}>
                     <TransactionsSectionList
-                        sections={sections}
+                        // sections={sections}
+                        hasPeriod={false}
+                        type={transactionType}
                         customContentContainerStyle={{paddingBottom: WINDOW_HEIGHT*0.1+10}}
                         // onItemPress={(item) => console.log(item)}
                     />

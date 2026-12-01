@@ -1,6 +1,6 @@
-import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
-import Colors from "../../../utilities/Colors";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { ActivityIndicator, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { useColors } from "../../../utilities/Colors";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import IncomeSvg from "../../../assets/svg/IncomeSvg";
 import CheckSvg from "../../../assets/svg/CheckSvg";
 import ExpensesSvg from "../../../assets/svg/ExpensesSvg";
@@ -17,6 +17,8 @@ import { useMemo, useState } from "react";
 import { useExpenseStore } from "../../../context/useTransactionStore";
 import { getTotalIncome, getTotalTransactions } from "../../../utilities/TransactionHelpers";
 import Animated, { FadeIn } from "react-native-reanimated";
+import { useCategories } from "../../../hooks/useCategories";
+import { useSummary } from "../../../hooks/useSummary";
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<CategoriesParamList, "Categories">,
@@ -28,23 +30,19 @@ type Props = CompositeScreenProps<
 
 
 function CategoriesScreen({ navigation }: Props) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
 
 
   const [modalVisible,setModalVisible] = useState(false)
   const [newCategory,setNewCategory] = useState<string | null>(null)
 
-  const {expenses,categories,addNewCategory} = useExpenseStore()
+  const {addNewCategory} = useExpenseStore()
   
-       const totalIncome = useMemo(()=>{
-           return getTotalIncome(expenses).toFixed(2)
-         },[expenses])
-       
-       
-       
-          const totalExpenses = useMemo(()=>{
-           return getTotalTransactions(expenses).toFixed(2)
-         },[expenses])
+  const {data:summary,isLoading:summaryLoading,isError:summaryError} = useSummary()
+  const {data:categories,isLoading,isError} = useCategories()
+
 
   return (
     <Screen title="Categories" onBack={() => navigation.goBack()} onNotificationPress={() => navigation.navigate('Notifications')}>
@@ -55,7 +53,7 @@ function CategoriesScreen({ navigation }: Props) {
             <IncomeSvg />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
-          <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${totalIncome}</Text>
+          {summaryLoading ? <ActivityIndicator size={30} color={Colors.MainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${summary.totalBalance}</Text> }
         </View>
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
@@ -63,7 +61,7 @@ function CategoriesScreen({ navigation }: Props) {
             <ExpensesSvg />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
-          <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${totalExpenses}</Text>
+          {summaryLoading ? <ActivityIndicator size={30} color={Colors.MainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${summary.totalExpense}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
@@ -82,28 +80,35 @@ function CategoriesScreen({ navigation }: Props) {
 
           <View style={{ width: WINDOW_WIDTH - 50, alignSelf: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
 
-
+            
             {
-              categories.map((item, index) => {
+              isLoading ? 
+              <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+                  <ActivityIndicator size={30} color={Colors.MainGreen}/>
+              </View>
+                :
+              categories.map((item:any, index:any) => {
                 return (
                   <Animated.View entering={FadeIn} key={item.id} style={{ width: (WINDOW_WIDTH - 50) / 3 - 8, justifyContent: 'center', alignItems: 'center',marginVertical:8 }}>
                     <TouchableOpacity 
                     onPress={()=>{
+                    
                       if(item.name == 'Savings'){
                         navigation.navigate('SavingCategories')
                       }
                       else{
                         navigation.navigate('CategoryExpenses',{
-                          title: item.name
+                          title: item.title,
+                          id: item.id
                         })
                       }
                     }}
                     style={{ width: '100%', height: 105, backgroundColor: Colors.LightBlue, borderRadius: 25, justifyContent: 'center', alignItems: 'center' }}>
                       
-                      <CategoryIcon name={item.name} size={60} color={Colors.HoneyDew}/>
+                      <CategoryIcon name={item.title} size={60} color={Colors.HoneyDew}/>
 
                     </TouchableOpacity>
-                    <Text style={{ ...GlobalStyles.textMedium15, marginTop: 5, }} numberOfLines={1}>{item.name}</Text>
+                    <Text style={{ ...GlobalStyles.textMedium15, marginTop: 5, }} numberOfLines={1}>{item.title}</Text>
                   </Animated.View>
                 )
               })

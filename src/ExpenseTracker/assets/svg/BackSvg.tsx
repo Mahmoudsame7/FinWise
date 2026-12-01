@@ -1,8 +1,9 @@
 import * as React from "react"
 import Svg, { Path } from "react-native-svg"
-import Colors from "../../utilities/Colors"
+import { useColors } from "../../utilities/Colors";
 
 function BackSvg(props:any) {
+    const Colors = useColors();
   return (
     <Svg
       width={22}

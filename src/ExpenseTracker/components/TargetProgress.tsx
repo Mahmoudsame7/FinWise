@@ -1,7 +1,7 @@
 import { Text, View } from "react-native"
 import Svg, { Circle } from "react-native-svg"
-import { GlobalStyles } from "../utilities/GlobalStyles"
-import Colors from "../utilities/Colors"
+import { useGlobalStyles } from "../utilities/GlobalStyles";
+import { useColors } from "../utilities/Colors";
 import Animated, {
   useSharedValue,
   useAnimatedProps,

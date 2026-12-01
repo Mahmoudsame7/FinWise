@@ -16,16 +16,33 @@ import {
 
 import ExpenseNavigator from './src/ExpenseTracker/navigator/ExpenseNavigator';
 import MultiStoryScreen from './src/StoryExample/MultiStoryScreen';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import ModalsManager from './src/ExpenseTracker/components/Modals/ModalsManager';
+import { useThemeStore } from './src/ExpenseTracker/context/useThemeStore';
+import { useEffect } from 'react';
 
 
 function App() {
   
+  const queryClient = new QueryClient()
+  const { theme, loadTheme } = useThemeStore()
+
+  // Restore the light/dark choice saved from the Profile toggle.
+  useEffect(() => {
+    loadTheme()
+  }, [loadTheme])
 
   return (
     <SafeAreaProvider>
-      
+        <QueryClientProvider client={queryClient}>
       {/* <StoryNavigator/> */}
-      <ExpenseNavigator />
+      <KeyboardProvider>
+        <StatusBar barStyle={theme === 'dark' ? 'light-content' : 'dark-content'} />
+        <ExpenseNavigator />
+        <ModalsManager />
+        </KeyboardProvider>
+      </QueryClientProvider>
    
     </SafeAreaProvider>
   );

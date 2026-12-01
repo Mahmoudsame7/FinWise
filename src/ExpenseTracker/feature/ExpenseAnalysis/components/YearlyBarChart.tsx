@@ -1,9 +1,9 @@
 import { BarChart } from "react-native-gifted-charts";
 import { WINDOW_WIDTH } from "../../../utilities/Constants";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
-import Colors from "../../../utilities/Colors";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
+import { useColors } from "../../../utilities/Colors";
 type YearlyBarChartProps = {
-  data : object[]
+  data?: object[]
 }
 function YearlyBarChart({data}:YearlyBarChartProps) {
     // const barData = [
@@ -84,7 +84,7 @@ function YearlyBarChart({data}:YearlyBarChartProps) {
                     // adjustToWidth={true}
                     
                     initialSpacing={(WINDOW_WIDTH-120)/6}
-                    spacing={(WINDOW_WIDTH-120)/(data.length/2)}
+                    spacing={(WINDOW_WIDTH-120)/(data!.length/2)}
                     // endSpacing={20}
                     // endSpacing={(WINDOW_WIDTH-120)/6}
                     roundedTop

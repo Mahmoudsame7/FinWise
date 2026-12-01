@@ -3,9 +3,9 @@ import Screen from "../../../components/Screen"
 import { CategoriesParamList, MainTabParamList } from "../../../navigator/types";
 import { CompositeScreenProps } from '@react-navigation/native';
 import { Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
-import Colors from "../../../utilities/Colors";
+import { useColors } from "../../../utilities/Colors";
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import CalendarSvg from "../../../assets/svg/CalendarSvg";
 import { useState } from "react";
 import DateTimePicker, {
@@ -20,6 +20,8 @@ type Props = CompositeScreenProps<
   NativeStackScreenProps<MainTabParamList>
 >;
 function AddSavingScreen({navigation}:Props){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
     const [selectedCategory, setSelectedCategory] = useState<{ id: number, name: string } | null>(null);
     const [amount,setAmount] = useState("")

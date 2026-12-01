@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-import { GlobalStyles } from "../utilities/GlobalStyles";
+import { useGlobalStyles } from "../utilities/GlobalStyles";
 import CategoryIcon from "../feature/Categories/components/CategoryIcon";
-import Colors from "../utilities/Colors";
+import { useColors } from "../utilities/Colors";
 import { Add, ArrowDown2 } from "iconsax-react-nativejs";
 import CategoryList from "../feature/Search/components/CategoryList";
 import { CategoriesData } from "../data/CategoriesData";
 
 type CategoriesDropdownProps =  {
-    selectedCategory: {id: number, name:string} | null;
+    dropdownContainerStyle?: object, 
+    dropdownValueKey?:string,
+    selectedCategory: any | null;
     setSelectedCategory: (val:any)=>void;
-    dropdownData?: any []
+    dropdownData?: any [],
+    placeholder?:string
 }
-function CategoriesDropdown({selectedCategory,setSelectedCategory,dropdownData = CategoriesData}:CategoriesDropdownProps){
+function CategoriesDropdown({selectedCategory,setSelectedCategory,dropdownData = CategoriesData,dropdownContainerStyle,placeholder='Select Category',dropdownValueKey}:CategoriesDropdownProps){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
     const [showList, setShowList] = useState(false);
     const caretRotation = useSharedValue(0)
     
@@ -33,16 +38,16 @@ function CategoriesDropdown({selectedCategory,setSelectedCategory,dropdownData =
                                         setShowList(!showList)
                                     }}
                                     style={{ height: 41, borderRadius: 15, backgroundColor: Colors.LightGreen, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, alignItems: 'center' }}>
-                                    {selectedCategory == null ?
-                                        <Text style={{ ...GlobalStyles.textMedium13, color: Colors.DarkGreenBar }}>Select Category</Text> :
+                                    {selectedCategory == null || selectedCategory == "" || selectedCategory?.id == null ?
+                                        <Text style={{ ...GlobalStyles.textMedium13, color: Colors.DarkGreenBar }}>{placeholder}</Text> :
                                         <View style={{ flexDirection: 'row' }}>
-                                            <CategoryIcon name={selectedCategory.name} color={Colors.DarkGreenBar} size={20} />
-                                            <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 5, color: Colors.DarkGreenBar }}>{selectedCategory.name}</Text>
+                                            <CategoryIcon name={selectedCategory[`${dropdownValueKey}`]} color={Colors.DarkGreenBar} size={20} />
+                                            <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 5, color: Colors.DarkGreenBar }}>{selectedCategory[`${dropdownValueKey}`]}</Text>
 
                                         </View>
                                     }
                                     {
-                                        !selectedCategory ?
+                                        !selectedCategory || selectedCategory?.id == null || selectedCategory == "" ?
                                             <Animated.View style={[animatedCaret]}>
                                                 <ArrowDown2 size={20} color={Colors.DarkGreenBar} />
                                             </Animated.View>
@@ -55,7 +60,7 @@ function CategoriesDropdown({selectedCategory,setSelectedCategory,dropdownData =
 
                                 </TouchableOpacity>
 
-                                <CategoryList data={dropdownData} setSelectedCategory={setSelectedCategory} setShowList={setShowList} showList={showList} />
+                                <CategoryList dropdownValueKey={dropdownValueKey} dropdownContainerStyle={dropdownContainerStyle} data={dropdownData} setSelectedCategory={setSelectedCategory} setShowList={setShowList} showList={showList} />
 
                             </View>
     )

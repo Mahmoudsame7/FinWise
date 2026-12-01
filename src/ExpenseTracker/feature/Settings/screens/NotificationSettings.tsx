@@ -1,6 +1,6 @@
 import { Switch, Text, View } from "react-native"
 import Screen from "../../../components/Screen"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import { MainTabParamList, ProfileParamList, SettingsParamList } from "../../../navigator/types";
 import { CompositeScreenProps } from '@react-navigation/native';
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -10,7 +10,7 @@ import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants";
 import NotificationSvg from "../../../assets/svg/NotificationSvg";
 import { Key } from "iconsax-react-nativejs";
 import { useState } from "react";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 
 
 
@@ -19,6 +19,8 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function NoifictionSettings({navigation}:Props){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
     const [generalNotificationEnabled,setGeneralNotificationEnabled] = useState(false)
     const [transactionUpdateEnabled,setTransactionUpdateEnabled] = useState(false)

@@ -1,9 +1,9 @@
 import { Text, View } from "react-native"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import MoneySvg from "../../../assets/svg/MoneySvg"
 import NotificationSvg from "../../../assets/svg/NotificationSvg"
 import { NotificationType } from "../types/types"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import StarSvg from "../../../assets/svg/StarSvg"
 import TransactionsSvg from "../../../assets/svg/TransactionsSvg"
 import BottomRightArrowSvg from "../../../assets/svg/BottomRightArrowSvg"
@@ -13,6 +13,8 @@ type NotificationProps = {
     notification: NotificationType
 }
 function Notification({notification}:NotificationProps){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
     const renderIcon = () => {
         switch(notification.type){

@@ -7,9 +7,9 @@ import {
   ListRenderItemInfo,
   TouchableOpacity,
 } from 'react-native';
-import { GlobalStyles } from '../../../utilities/GlobalStyles';
+import { useGlobalStyles } from '../../../utilities/GlobalStyles';
 import Transaction from '../../../components/TransactionCard';
-import Colors from '../../../utilities/Colors';
+import { useColors } from '../../../utilities/Colors';
 import CalendarSvg from '../../../assets/svg/CalendarSvg';
 import Notification from './Notification';
 import {  NotificationType } from '../types/types';
@@ -29,6 +29,7 @@ type Props = {
 };
 
 const NotificationsSectionList = ({ sections, onItemPress }: Props) => {
+    const GlobalStyles = useGlobalStyles();
   const renderItem = ({ item,index }: ListRenderItemInfo<NotificationType>) => (
     <Notification notification={item}/>
   );

@@ -1,10 +1,10 @@
 import { Button, FlatList, Text, TouchableOpacity, View } from "react-native"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import { CompositeScreenProps, useNavigation } from "@react-navigation/native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { BoardingParamList, MainTabParamList } from "../../../navigator/types";
 import Screen from "../../../components/Screen";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants";
 import HandGoldSvg from "../../../assets/svg/HandGoldSvg";
 import { useRef, useState } from "react";
@@ -16,6 +16,8 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function WelcomeScreen({ navigation }: Props) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
     const flatlistRef = useRef<FlatList | null>(null)
     const flatlistRef2 = useRef<FlatList | null>(null)

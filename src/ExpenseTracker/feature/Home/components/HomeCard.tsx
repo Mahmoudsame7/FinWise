@@ -1,8 +1,8 @@
 import { Text, View } from "react-native"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import { WINDOW_WIDTH } from "../../../utilities/Constants"
 import ProgressView from "../../../components/ProgressView"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import CarSvg from "../../../assets/svg/CarSvg"
 import MoneySvg from "../../../assets/svg/MoneySvg"
 import FoodSvg from "../../../assets/svg/FoodSvg"
@@ -10,23 +10,19 @@ import { useExpenseStore } from "../../../context/useTransactionStore"
 import { useMemo } from "react"
 import { getCategoryTotals, getIncomeLastWeek, getSpecificCategoryTotalsInPeriod } from "../../../utilities/TransactionHelpers"
 
-function HomeCard(){
+type Props = {
+  lastWeekRevenue: number
+}
+function HomeCard({lastWeekRevenue}:Props){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
-  const {expenses} = useExpenseStore()
     
   
    
 
     const TotalFoodLastMonth = 200
     
-    // useMemo(()=>{
-    //   return getSpecificCategoryTotalsInPeriod(expenses,'week').Food.toFixed(2)
-    // },[expenses])
- 
-
-    const RevenueLastWeek = useMemo(()=>{
-      return getIncomeLastWeek(expenses).toFixed(2)
-    },[expenses])
     
     return (
          <View style={{flexDirection:'row',backgroundColor:Colors.MainGreen,width:WINDOW_WIDTH-40,alignSelf:'center',borderRadius:30}}>
@@ -37,7 +33,7 @@ function HomeCard(){
               innerCircleColor={'transparent'}
               percentage={50}
               targetName="Savings On Goals"
-              targetTextStyle={{ color: Colors.DarkGreen, ...GlobalStyles.textMedium13 }}
+              targetTextStyle={{ ...GlobalStyles.textMedium13, color: Colors.DarkGreen,  }}
               component={
                 <CarSvg />
               }
@@ -53,7 +49,7 @@ function HomeCard(){
                    
                     <View style={{justifyContent:'center'}}>
                       <Text style={{...GlobalStyles.textRegular12,color:Colors.DarkGreen,marginHorizontal:10}}>Revenue Last Week</Text>
-                      <Text style={{...GlobalStyles.textSemiBold15,color:Colors.DarkGreen,marginHorizontal:10}}>${RevenueLastWeek}</Text>
+                      <Text style={{...GlobalStyles.textSemiBold15,color:Colors.DarkGreen,marginHorizontal:10}}>${lastWeekRevenue}</Text>
                     </View>
                 </View>
                 <View style={{width: '100%', backgroundColor: Colors.HoneyDew, height:3}}/>

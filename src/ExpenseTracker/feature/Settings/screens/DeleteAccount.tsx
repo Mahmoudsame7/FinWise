@@ -1,11 +1,11 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import Screen from "../../../components/Screen"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import { MainTabParamList, ProfileParamList, SettingsParamList } from "../../../navigator/types";
 import { CompositeScreenProps } from '@react-navigation/native';
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import { InfoCircle } from "iconsax-react-nativejs";
 import FormField from "../../../components/FormField";
 import { useState } from "react";
@@ -16,6 +16,8 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function DeleteAccount({navigation}:Props){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
     const [password,setPassword] = useState<string|null>()
     const [passwordVisible,setPasswordVisible] = useState(false)

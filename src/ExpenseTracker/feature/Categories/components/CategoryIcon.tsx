@@ -1,4 +1,4 @@
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import FoodSvg from "../../../assets/svg/FoodSvg";
 import TransportSvg from "../../../assets/svg/TransportSvg";
 import MedicineSvg from "../../../assets/svg/MedicineSvg";
@@ -34,9 +34,13 @@ function CategoryIcon({ name,size,color }: CategoryIconProps) {
             return <GiftSvg color={color} width={size} height={size} />
         case 'Savings':
             return <SavingsSvg color={color} width={size} height={size} />
+        case 'Bank Account':
+            return <SavingsSvg color={color} width={size} height={size} />
         case 'Entertainment':
             return <EntertainmentSvg color={color} width={size} height={size} />
         case 'Salary':
+            return <MoneySvg color={color} width={size} height={size} />
+        case 'Cash':
             return <MoneySvg color={color} width={size} height={size} />
         case 'Car':
             return <CarSvg color={color} width={size} height={size} />
@@ -48,6 +52,7 @@ function CategoryIcon({ name,size,color }: CategoryIconProps) {
             return <PlaneSvg color={color} width={size} height={size} />
         case 'New House':
             return <NewHouseSvg color={color} width={size} height={size} />
+        
         default:
             return <NewHouseSvg color={color} width={size} height={size} />
     }

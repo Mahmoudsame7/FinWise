@@ -2,9 +2,14 @@
 
 import { Transaction } from "../feature/Notifications/types/types";
 import {  Section } from "../feature/Transactions/types/types";
-import Colors from "./Colors";
+import { palette } from "./Colors";
 import { WINDOW_WIDTH } from "./Constants";
-import { GlobalStyles } from "./GlobalStyles";
+import { buildGlobalStyles } from "./GlobalStyles";
+
+// The generate*BarData helpers below are legacy (no screen calls them now) and are plain functions,
+// so they can't use the useColors()/useGlobalStyles() hooks. They use the light palette.
+const Colors = palette.light;
+const GlobalStyles = buildGlobalStyles(palette.light);
 
 const getLast7Days = () => {
   const today = new Date();
@@ -239,43 +244,43 @@ export const groupTransactionsByMonth = (
 
 
 export const generateDailyBarData = (expenses: Transaction[]) => {
-  const days = getLast7Days();
-  let totalIncome = 0;
-  let totalExpense = 0;
-  expenses.forEach((transaction) => {
-    const transactionDate = new Date(transaction.date!);
+  // const days = getLast7Days();
+  // let totalIncome = 0;
+  // let totalExpense = 0;
+  // expenses.forEach((transaction) => {
+  //   const transactionDate = new Date(transaction.date!);
 
-    const day = days.find(
-      (d) =>
-        d.date.getDate() === transactionDate.getDate() &&
-        d.date.getMonth() === transactionDate.getMonth() &&
-        d.date.getFullYear() === transactionDate.getFullYear()
-    );
+  //   const day = days.find(
+  //     (d) =>
+  //       d.date.getDate() === transactionDate.getDate() &&
+  //       d.date.getMonth() === transactionDate.getMonth() &&
+  //       d.date.getFullYear() === transactionDate.getFullYear()
+  //   );
 
-    if (!day) return;
+  //   if (!day) return;
 
-    if (transaction.income) {
-      day.income += transaction.amount;
-      totalIncome += transaction.amount
-    } else {
-      day.expense += transaction.amount;
-      totalExpense += transaction.amount;
-    }
-  });
+  //   if (transaction.income) {
+  //     day.income += transaction.amount;
+  //     totalIncome += transaction.amount
+  //   } else {
+  //     day.expense += transaction.amount;
+  //     totalExpense += transaction.amount;
+  //   }
+  // });
 
 
 
-  let data = days.flatMap((day) => [
+  let data = expenses.flatMap((day) => [
     {
       value: Number(day.income.toFixed(2)),
       label: day.label,
       spacing: 3,
       labelWidth: 30,
-      labelTextStyle: {
+      labelTextStyle: { ...GlobalStyles.textRegular12,
         color: "gray",
         width: (WINDOW_WIDTH - 120) / 9,
         marginHorizontal: -8,
-        ...GlobalStyles.textRegular12,
+        
       },
       frontColor: Colors.MainGreen,
     },
@@ -338,11 +343,11 @@ export const generateWeeklyBarData = (transactions: Transaction[]) => {
       label: week.label,
       spacing: 3,
       labelWidth: 30,
-      labelTextStyle: {
+      labelTextStyle: { ...GlobalStyles.textRegular12,
         color:'gray',
         width:(WINDOW_WIDTH*0.7)/4, //100,
         marginHorizontal:-(WINDOW_WIDTH*0.7)/4/3, //100,
-        ...GlobalStyles.textRegular12,
+        
       },
       frontColor: Colors.MainGreen,
     },
@@ -405,11 +410,11 @@ export const generateMonthlyBarData = (transactions: Transaction[]) => {
       label: month.label,
       spacing: 3,
       labelWidth: 30,
-      labelTextStyle: {
+      labelTextStyle: { ...GlobalStyles.textRegular12,
         color: "gray",
         width: (WINDOW_WIDTH-120)/10,
         marginHorizontal: -6,
-        ...GlobalStyles.textRegular12,
+        
       },
       frontColor: Colors.MainGreen,
     },
@@ -475,13 +480,13 @@ export const generateYearlyBarData = (transactions: Transaction[]) => {
       label: year.label,
       spacing: 3,
       labelWidth: 40,
-      labelTextStyle: {
+      labelTextStyle: { ...GlobalStyles.textRegular12,
         color: "gray",
         // width: (WINDOW_WIDTH - 120) / Math.max(years.length, 1),
         // marginHorizontal: -6,
         width:(WINDOW_WIDTH-120)/6,
         marginHorizontal: -10,
-        ...GlobalStyles.textRegular12,
+        
       },
       frontColor: Colors.MainGreen,
     },

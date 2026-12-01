@@ -5,81 +5,113 @@ import { getDailyTransactions, getMonthlyTransactions, getWeeklyTransactions } f
 import { CategoriesData } from "../data/CategoriesData";
 import { SavingCategoriesData } from "../data/SavingCategoriesData";
 import EncryptedStorage from "react-native-encrypted-storage";
+import * as GLOBALS from "../utilities/Constants"
+import { TokenManager } from "../networking/config/TokenManager";
+import { Account } from "../types/Account";
+
 
 
 interface TransactionStore {
-  expenses: Transaction[];
-  categories: {id:number,name:string}[]
-  savingCategories: {id:number,name:string}[]
+  // expenses: Transaction[];
+  // categories: {id:number,name:string}[]
+  // savingCategories: {id:number,name:string}[]
   firstTime: boolean;
-  user: object | null;
+  user: any | null;
   initialLoad: boolean;
+  accounts: Account[] | null;
+  updateUser: (user:any) => void;
   login: (username:string) => void;
   logout: () => void;
   initializeApp: () => void;
-  initialize: () => void;
-  regenerate: () => void;
-  addNewExpense: (transaction: Transaction)=>void;
-  addNewCategory: (cat:{id:number,name:string})=>void;
-  addNewSavingCategory: (cat:{id:number,name:string})=>void;
+  // initialize: () => void;
+  // regenerate: () => void;
+  // addNewExpense: (transaction: Transaction)=>void;
+  // addNewCategory: (cat:{id:number,name:string})=>void;
+  // addNewSavingCategory: (cat:{id:number,name:string})=>void;
 }
 
 
 export const useExpenseStore = create<TransactionStore>((set,get) => ({
-  expenses: [],
-  categories: CategoriesData,
-  savingCategories: SavingCategoriesData,
+  // expenses: [],
+  // categories: CategoriesData,
+  // savingCategories: SavingCategoriesData,
   initialLoad: true,
   firstTime: false,
   user: null,
+  accounts: [],
   
-  login: async (username) => {
+  updateUser: (user:any) => {
+    set({user:user})
+  },
+
+  login: async ( data:any) => {
     try{
+      const {user,accessToken,refreshToken} = data;
+
       await EncryptedStorage.setItem("FIRST_TIME","false")
-      await EncryptedStorage.setItem("USER",JSON.stringify({
-          "name": username
-      }))
+      await EncryptedStorage.setItem("USER",JSON.stringify(user))
+
+      await TokenManager.setTokens(accessToken,refreshToken)
 
       set({
         initialLoad: false,
         firstTime: false,
-        user: {
-        "name":username
-        },
-        expenses: GenerateYearExpenses
+        user: user,
+        accounts: user.accounts,
+        // expenses: GenerateYearExpenses
       })
 
       
     }catch(exp){
-      set({firstTime: false,user: null})
+      set({firstTime: false,user: null,accounts:null})
     }
   },
 
 
   logout: async () => {
-    try{
-      await EncryptedStorage.removeItem("USER")
+  try {
+    console.log("LOGOUT START");
 
-      set({
-        user: null,
-      })
+    await TokenManager.clear();
 
-      
-    }catch(exp){
-      set({initialLoad: false,firstTime: false,user: null})
-    }
-  },
+    console.log("Removing USER");
+
+    await EncryptedStorage.removeItem("USER");
+
+    const userAfterRemove =
+      await EncryptedStorage.getItem("USER");
+
+    console.log("USER AFTER REMOVE:", userAfterRemove);
+
+    set({
+      user: null,
+    });
+
+    console.log("LOGOUT COMPLETE");
+
+  } catch (error) {
+    console.log("LOGOUT ERROR:", error);
+
+    set({
+      initialLoad: false,
+      firstTime: false,
+      user: null,
+    });
+  }
+},
 
   initializeApp: async () => {
       try {
-        // await EncryptedStorage.removeItem("FIRST_TIME")
-        // await EncryptedStorage.removeItem("USER")
-        
+ 
+        await TokenManager.initialize()
+
         const savedUser = await EncryptedStorage.getItem("USER")
         const firstTimeUsage = await EncryptedStorage.getItem("FIRST_TIME")
-
+   
         console.log('Saved User', savedUser)
         console.log('First Time', firstTimeUsage)
+        console.log('Access Token',TokenManager.getAccessToken())
+        console.log('Refresh Token',TokenManager.getRefreshToken())
 
         if(savedUser == undefined) {
           if(firstTimeUsage == undefined){
@@ -89,7 +121,14 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
           }
         }
         else{
-          set({initialLoad: false,firstTime: false,user: JSON.parse(savedUser),expenses: GenerateYearExpenses})
+          
+          set({
+            initialLoad: false,
+            firstTime: false,
+            user: JSON.parse(savedUser),
+            accounts: JSON.parse(savedUser).accounts ,
+            // expenses: GenerateYearExpenses
+          })
         }
 
        
@@ -98,48 +137,53 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
       }
   },
 
-  initialize: () =>
-    set((state) => {
-      if (state.expenses.length) return state;
+  // initialize: () =>
+  //   set((state) => {
+  //     if (state.expenses.length) return state;
 
-      return {
-        expenses: GenerateYearExpenses,
-      };
-    }),
+  //     return {
+  //       expenses: GenerateYearExpenses,
+  //     };
+  //   }),
 
-  regenerate: () =>
-    set({
-      expenses: GenerateYearExpenses,
-    }),
+  // regenerate: () =>
+  //   set({
+  //     expenses: GenerateYearExpenses,
+  //   }),
 
-  addNewExpense: (transaction) =>
-  set((state) => {
-    const newExpenses = [transaction,...state.expenses];
-    const sortedExpenses = newExpenses.sort((a, b) =>
-    `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+  // addNewExpense: (transaction) =>
+  // set((state) => {
+  //   const newExpenses = [transaction,...state.expenses];
+  //   const sortedExpenses = newExpenses.sort((a, b) =>
+  //   `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
 
 
-    return {
-      expenses: sortedExpenses,
-    };
-  }),
+  //   return {
+  //     expenses: sortedExpenses,
+  //   };
+  // }),
 
-  addNewCategory: (cat:{id:number,name:string}) => 
-    set((state)=>{
-      const newCats = [cat,...state.categories];
-      return {
-      categories: newCats,
-    };
-    }),
+  // addNewCategory: (cat:{id:number,name:string}) => 
+  //   set((state)=>{
+  //     const newCats = [cat,...state.categories];
+  //     return {
+  //     categories: newCats,
+  //   };
+  //   }),
 
-  addNewSavingCategory: (cat:{id:number,name:string}) => 
-    set((state)=>{
-      const newCats = [cat,...state.savingCategories];
-      return {
-      savingCategories: newCats,
-    };
-    }),
+  // addNewSavingCategory: (cat:{id:number,name:string}) => 
+  //   set((state)=>{
+  //     const newCats = [cat,...state.savingCategories];
+  //     return {
+  //     savingCategories: newCats,
+  //   };
+  //   }),
   
   
 
 }));
+
+
+TokenManager.setLogoutCallback(() => {
+  useExpenseStore.getState().logout();
+});

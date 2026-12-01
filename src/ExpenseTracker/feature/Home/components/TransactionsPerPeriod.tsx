@@ -1,31 +1,98 @@
-import { FlatList, Text, View } from "react-native"
-import { WINDOW_WIDTH } from "../../../utilities/Constants"
-import Colors from "../../../utilities/Colors"
+import { ActivityIndicator, FlatList, Text, View } from "react-native"
+import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants"
+import { useColors } from "../../../utilities/Colors";
 import MoneySvg from "../../../assets/svg/MoneySvg"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
-import { useCallback } from "react"
+import TransactionsSvg from "../../../assets/svg/TransactionsSvg"
+import EmptyState from "../../../components/EmptyState"
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
+import { useCallback, useMemo, useState } from "react"
 import TransactionCard from "../../../components/TransactionCard"
 import { Transaction } from "../../Notifications/types/types"
+import { useTransactionsByPeriod } from "../hooks/useTransactionsByPeriod"
+
+// How each tab reads in the empty-state message.
+const PERIOD_LABELS: Record<string, string> = {
+    daily: "today",
+    weekly: "this week",
+    monthly: "this month",
+}
 
 type TransactionsPerPeriodProps = {
-    data: Transaction[]
+  
     timespan: string
 }
-function TrancactionsPerPeriod({ data, timespan }: TransactionsPerPeriodProps) {
+function TrancactionsPerPeriod({  timespan }: TransactionsPerPeriodProps) {
+    const Colors = useColors();
+
+     const {
+  data,
+  isLoading:transactionsLoading,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage,
+  isFetching,
+  refetch
+
+} = useTransactionsByPeriod(timespan.toLowerCase());
+
+const [isRefreshing, setIsRefreshing] = useState(false);
 
 
+const transactions =
+  data?.pages.flatMap(page => page.data) ?? [];
+
+
+  const handleRefresh = useCallback(async () => {
+    setIsRefreshing(true);
+
+    try {
+        await refetch();
+    } finally {
+        setIsRefreshing(false);
+    }
+}, [refetch]);
     
+   const handleOnEndReached = useCallback(() => {
+        if (hasNextPage && !isFetchingNextPage) {
+            fetchNextPage();
+        }
+    }, [hasNextPage, isFetchingNextPage]);
+
+  const ListFooter = useMemo(() => {
+        if (!isFetchingNextPage) return null;
+        return (
+            <View style={{ paddingVertical: 20 }}>
+                <ActivityIndicator size="large" color={Colors.MainGreen} />
+            </View>
+        );
+    }, [isFetchingNextPage]);
+
+    if(transactionsLoading){
+        return (
+        <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+            <ActivityIndicator size={100}  color={Colors.MainGreen}/> 
+          </View>
+        )
+    }
     return (
         <FlatList
-            style={{ marginTop: 10 }}
+            style={{ marginTop: 10,marginBottom:WINDOW_HEIGHT * 0.1 + 10 }}
             data={
-                // [
-                //     { id: '3', name: 'Salary', category: 'Salary',amount: 4000.00, income: true },
-                //     { id: '4', name: 'Rent', category: 'Rent',amount: 1000.00, income: false },
-                //     { id: '5', name: 'Medicine', category: 'Medicine',amount: 300.00, income: false }
-                // ]
-                data
+                transactions
             }
+               refreshing={isRefreshing}
+            onRefresh={handleRefresh}
+            onEndReached={handleOnEndReached}
+            onEndReachedThreshold={0.3}
+            ListFooterComponent={ListFooter}
+            ListEmptyComponent={
+                <EmptyState
+                    icon={<TransactionsSvg width={40} height={40} />}
+                    title={`No transactions ${PERIOD_LABELS[timespan.toLowerCase()] ?? "this period"}`}
+                    message="Transactions you add will show up here. Pull down to refresh."
+                />
+            }
+            contentContainerStyle={{ flexGrow: 1 }} // lets the empty state fill and center
             keyExtractor={(item) => item.id}
             renderItem={({ item }) => (
                 <TransactionCard

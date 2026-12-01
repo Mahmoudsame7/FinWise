@@ -9,7 +9,7 @@ import AnalysisSvg from "../assets/svg/AnalysisSvg";
 import TransactionsSvg from "../assets/svg/TransactionsSvg";
 import CategoriesSvg from "../assets/svg/CategoriesSvg";
 import ProfileSvg from "../assets/svg/ProfileSvg";
-import Colors from "../utilities/Colors";
+import { useColors } from "../utilities/Colors";
 import HomeScreen from "../feature/Home/screens/HomeScreen";
 import TransactionScreen from "../feature/Transactions/screens/TransactionScreen";
 import CategoriesScreen from "../feature/Categories/screens/CategoriesScreen";
@@ -30,14 +30,18 @@ import NotificationSettings from "../feature/Settings/screens/NotificationSettin
 import PasswordSettings from "../feature/Settings/screens/PasswordSettings";
 import DeleteAccount from "../feature/Settings/screens/DeleteAccount";
 import LottieView from "lottie-react-native";
-import { GlobalStyles } from "../utilities/GlobalStyles";
+import { useGlobalStyles } from "../utilities/GlobalStyles";
 import SplashScreen from "../feature/Splash/screens/SplashScreen";
 import WelcomeScreen from "../feature/Welcome/screens/WelcomeScreen";
 import LoginScreen from "../feature/Login/screens/Login";
 import SignUpScreen from "../feature/Signup/screens/Signup";
+import AccountSetupScreen from "../feature/AccountSetup/screens/AccountSetupScreen";
+import AddTransaction from "../feature/AddTransaction/screens/AddTransaction";
+import ManageTransaction from "../feature/ManageTransaction/screens/ManageTransaction";
 
 const Bottomtabs = createBottomTabNavigator<RootTabParamList>();
 function ExpenseBottomtabs() {
+    const Colors = useColors();
 
   
   const isDarkMode = useColorScheme() === 'dark';
@@ -142,6 +146,26 @@ function HomeStack(){
           name="Home"
           component={HomeScreen}
           />
+
+        {/* <HomeStackNavigator.Screen
+          name="AccountsSheet"
+          options={
+            {
+              presentation: 'formSheet',
+              headerShown: false,
+              // sheetAllowedDetents: [0.25,0.5],
+              sheetAllowedDetents: 'fitToContents',
+              sheetGrabberVisible: true,
+              // contentStyle:{
+              //   backgroundColor:'red',
+              //   margin:50
+              // }
+            }
+          }
+          component={()=><View style={{flexGrow:1,backgroundColor:'white'}}>
+            <Text>Hello</Text>
+          </View>}
+        /> */}
 
          
       </HomeStackNavigator.Navigator>
@@ -328,7 +352,16 @@ function BoardingStack(){
           name="SignUpScreen"
           component={SignUpScreen}
           />
+
+        <BoardingStackNavigator.Screen
+          name="Notifications"
+          component={NotificationsScreen}
+          />
        
+        {/* <BoardingStackNavigator.Screen
+          name="AccountScreen"
+          component={AccountSetupScreen}
+          /> */}
          
       </BoardingStackNavigator.Navigator>
     )
@@ -338,7 +371,7 @@ const MainStackNavigator = createNativeStackNavigator<MainTabParamList>();
 
 function ExpenseNavigator({}){
 
-  const {initialize,expenses,initialLoad,firstTime,user} = useExpenseStore()
+  const {initialLoad,firstTime,user} = useExpenseStore()
 
   console.log('initial load in navigator',initialLoad)
   console.log('user',user)
@@ -367,6 +400,17 @@ function ExpenseNavigator({}){
             <MainStackNavigator.Screen
               name="BottomTabs"
               component={ExpenseBottomtabs}
+            />
+
+             <MainStackNavigator.Screen
+              name="AddTransaction"
+              component={AddTransaction}
+            />
+
+            {/* Opened from any TransactionCard, so it lives here above the tabs */}
+            <MainStackNavigator.Screen
+              name="ManageTransaction"
+              component={ManageTransaction}
             />
 
             <MainStackNavigator.Screen

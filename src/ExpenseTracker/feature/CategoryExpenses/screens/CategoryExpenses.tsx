@@ -1,9 +1,9 @@
-import { ScrollView, Text, TouchableOpacity, View } from "react-native"
+import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native"
 import Screen from "../../../components/Screen"
 import IncomeSvg from "../../../assets/svg/IncomeSvg"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import ExpensesSvg from "../../../assets/svg/ExpensesSvg"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import CheckSvg from "../../../assets/svg/CheckSvg"
 import { CategoriesParamList, MainTabParamList } from "../../../navigator/types"
 import { NativeStackScreenProps } from "@react-navigation/native-stack"
@@ -13,6 +13,7 @@ import TransactionsSectionList from "../../Transactions/components/TransactionsS
 import { useMemo } from "react"
 import { getTotalIncome, getTotalTransactions, groupTransactionsByMonth } from "../../../utilities/TransactionHelpers"
 import { useExpenseStore } from "../../../context/useTransactionStore"
+import { useSummary } from "../../../hooks/useSummary"
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<CategoriesParamList, "CategoryExpenses">,
@@ -20,54 +21,24 @@ type Props = CompositeScreenProps<
 >;
 
 function CategoryExpenses({navigation,route}:Props){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
     const ScreenTitle = route.params.title
-    // const sections = [
-    //     {
-    //         id: 1,
-    //         title: 'April',
-    //         data: [
-    //             { id: '1', name: 'Dinner',amount: 26.00,category:'Food',income: false,date:'12-01-2024' },
-    //             { id: '2', name: 'Delivery Pizza', amount: 18.35,category:'Food',income: false,date:'12-01-2024' },
-    //             { id: '3', name: 'Lunch', amount: 15.40,category:'Food',income: false,date:'12-01-2024' },
-    //             { id: '4', name: 'Brunch', amount: 12.13,category:'Food',income: false,date:'12-01-2024' },
-    //         ],
-    //     },
-    //     {
-    //         id: 2,
-    //         title: 'March',
-    //         data: [
-    //            { id: '5', name: 'Lunch', amount: 15.40,category:'Food',income: false,date:'12-01-2024' },
-    //            { id: '6', name: 'Brunch', amount: 12.13,category:'Food',income: false,date:'12-01-2024' },
-    //         ],
-    //     },
-       
-    // ];
-     const {expenses} = useExpenseStore()
+    const CategoryId = route.params.id
 
-     const totalIncome = useMemo(()=>{
-         return getTotalIncome(expenses).toFixed(2)
-       },[expenses])
-     
-     
-     
-        const totalExpenses = useMemo(()=>{
-         return getTotalTransactions(expenses).toFixed(2)
-       },[expenses])
 
-     const sections = useMemo(() => {
-            return groupTransactionsByMonth(expenses,'expense',ScreenTitle)
-      }, [expenses])
+       const {data:summary,isLoading:summaryLoading,isError:summaryError} = useSummary()
 
     return(
     <Screen title={ScreenTitle} onBack={() => navigation.goBack()} onNotificationPress={() => navigation.navigate('Notifications')}>
 
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: 40, marginTop: 30 }}>
+       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: 40, marginTop: 30 }}>
         <View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
             <IncomeSvg />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
-          <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${totalIncome}</Text>
+          {summaryLoading ? <ActivityIndicator size={30} color={Colors.MainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${summary.totalBalance}</Text> }
         </View>
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
@@ -75,7 +46,7 @@ function CategoryExpenses({navigation,route}:Props){
             <ExpensesSvg />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
-          <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${totalExpenses}</Text>
+          {summaryLoading ? <ActivityIndicator size={30} color={Colors.MainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${summary.totalExpense}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
@@ -93,10 +64,9 @@ function CategoryExpenses({navigation,route}:Props){
             {/* <ScrollView contentContainerStyle={{ paddingBottom: WINDOW_HEIGHT * 0.1 + 20 }}> */}
                           <View style={{flex:3}}> 
                             <TransactionsSectionList
-                                
-                                  sections={sections}
+                                  categoryId={CategoryId}
+                                 
                                   hasPeriod={false}
-                            
                               />
                             </View> 
                           

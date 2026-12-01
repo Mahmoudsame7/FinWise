@@ -3,11 +3,11 @@ import { CompositeScreenProps, useNavigation } from '@react-navigation/native';
 import { NativeStackScreenProps } from "@react-navigation/native-stack"
 import { CategoriesParamList, MainTabParamList } from "../../../navigator/types";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
-import Colors from "../../../utilities/Colors";
+import { useColors } from "../../../utilities/Colors";
 import { WINDOW_WIDTH } from "../../../utilities/Constants";
 import ProgressView from "../../../components/ProgressView";
 import CarSvg from "../../../assets/svg/CarSvg";
-import { GlobalStyles } from "../../../utilities/GlobalStyles";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import IncomeSvg from "../../../assets/svg/IncomeSvg";
 import CheckSvg from "../../../assets/svg/CheckSvg";
 import TransactionsSectionList from "../../Transactions/components/TransactionsSectionList";
@@ -17,6 +17,8 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function CategorySavingsScreen({ navigation }: Props) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
      const sections = [
         {
@@ -71,7 +73,7 @@ function CategorySavingsScreen({ navigation }: Props) {
                             innerCircleColor={'transparent'}
                             percentage={50}
                             targetName="Savings On Goals"
-                            targetTextStyle={{ color: Colors.DarkGreen, ...GlobalStyles.textMedium13 }}
+                            targetTextStyle={{ ...GlobalStyles.textMedium13, color: Colors.DarkGreen,  }}
                             component={
                                 <CarSvg />
                             }

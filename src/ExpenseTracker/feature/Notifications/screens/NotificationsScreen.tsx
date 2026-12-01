@@ -1,5 +1,5 @@
 import { ScrollView, View } from "react-native"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { RootTabParamList } from "../../../navigator/types";
 import { useNavigation } from '@react-navigation/native';
@@ -9,6 +9,7 @@ import Screen from "../../../components/Screen";
 type NavigationProp = BottomTabNavigationProp<RootTabParamList>;
 
 function NotificationsScreen() {
+    const Colors = useColors();
     const navigation = useNavigation<NavigationProp>();
     const sections = [
         {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   SectionList,
   Text,
@@ -6,14 +6,17 @@ import {
   StyleSheet,
   ListRenderItemInfo,
   TouchableOpacity,
+  ActivityIndicator,
 } from 'react-native';
-import { GlobalStyles } from '../../../utilities/GlobalStyles';
-import Colors from '../../../utilities/Colors';
+import { useGlobalStyles } from '../../../utilities/GlobalStyles';
+import { useColors } from '../../../utilities/Colors';
 import CalendarSvg from '../../../assets/svg/CalendarSvg';
 import TransactionCard from '../../../components/TransactionCard';
 import { Transaction } from '../../Notifications/types/types';
 import { Section } from '../types/types';
 import { WINDOW_HEIGHT } from '../../../utilities/Constants';
+import { useTransactionsByPeriod } from '../../Home/hooks/useTransactionsByPeriod';
+import { TransactionType } from '../../../types/Account';
 
 
 
@@ -23,12 +26,82 @@ import { WINDOW_HEIGHT } from '../../../utilities/Constants';
 type Props = {
   customContentContainerStyle?:object
   containerStyle?:object
-  sections: Section[];
+  sections?: Section[];
   onItemPress?: (item: Transaction) => void;
   hasPeriod?: boolean
+  type?:TransactionType|null
+  categoryId?:string|null
 };
 
-const TransactionSectionList = ({ sections, onItemPress,hasPeriod=true,containerStyle,customContentContainerStyle }: Props) => {
+const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPeriod=true,containerStyle,customContentContainerStyle }: Props) => {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
+  
+  const {
+  data,
+  isLoading:transactionsLoading,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage,
+  isFetching,
+  refetch
+
+}= useTransactionsByPeriod(undefined,undefined,type,categoryId)
+  
+  const transactions = data?.pages.flatMap(page => page.data) ?? [];
+
+  const transactionsSections = useMemo(() => {
+  const groups = new Map<string, any>();
+
+  for (const transaction of transactions) {
+    const key = `${transaction.year}-${transaction.month}`;
+
+    if (!groups.has(key)) {
+      groups.set(key, {
+        title: `${transaction.year} ${transaction.month}`,
+        data: [],
+      });
+    }
+
+    groups.get(key)!.data.push(transaction);
+  }
+
+  return Array.from(groups.values());
+  }, [transactions]);
+
+  console.log(transactionsSections)
+
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+
+
+
+
+  const handleRefresh = useCallback(async () => {
+    setIsRefreshing(true);
+
+    try {
+        await refetch();
+    } finally {
+        setIsRefreshing(false);
+    }
+}, [refetch]);
+    
+   const handleOnEndReached = useCallback(() => {
+        if (hasNextPage && !isFetchingNextPage) {
+            fetchNextPage();
+        }
+    }, [hasNextPage, isFetchingNextPage]);
+
+  const ListFooter = useMemo(() => {
+        if (!isFetchingNextPage) return null;
+        return (
+            <View style={{ paddingVertical: 20 }}>
+                <ActivityIndicator size="large" color={Colors.MainGreen} />
+            </View>
+        );
+    }, [isFetchingNextPage]);
+
   const renderItem = ({ item,index }: ListRenderItemInfo<Transaction>) => (
     <TransactionCard  transaction={item} containerStyle={{ marginVertical: 10 }} hasPeriod={hasPeriod}/>
   );
@@ -56,11 +129,16 @@ const TransactionSectionList = ({ sections, onItemPress,hasPeriod=true,container
     <SectionList
       contentContainerStyle={{...customContentContainerStyle}}
       style={[{ marginHorizontal: 20 },containerStyle]}
-      sections={sections}
+      sections={transactionsSections}
       keyExtractor={(item) => item.id}
       renderItem={renderItem}
       renderSectionHeader={renderSectionHeader}
       showsVerticalScrollIndicator={false}
+       refreshing={isRefreshing}
+            onRefresh={handleRefresh}
+            onEndReached={handleOnEndReached}
+            onEndReachedThreshold={0.8}
+            ListFooterComponent={ListFooter}
     />
   );
 };

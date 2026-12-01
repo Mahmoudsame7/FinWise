@@ -1,7 +1,7 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants"
-import Colors from "../../../utilities/Colors"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
+import { useColors } from "../../../utilities/Colors";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import SearchSvg from "../../../assets/svg/SearchSvg"
 import CalendarSvg from "../../../assets/svg/CalendarSvg"
 import DailyBarChart from "./DailyBarChart"
@@ -13,10 +13,14 @@ import YearlyBarChart from "./YearlyBarChart"
 type PeriodAnalysisChartProps = {
     timespan: string,
     onSearchPress?: () => void;
-    data: object[]
+    data?: object[]
 }
 function PeriodAnalysisChart({timespan,onSearchPress,data}:PeriodAnalysisChartProps){
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
 
+
+  
 const renderChart = () => {
     switch (timespan) {
       case 'daily':

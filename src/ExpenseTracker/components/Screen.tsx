@@ -1,11 +1,13 @@
 import React, { PropsWithChildren } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-import Colors from "../utilities/Colors";
+import { useNavigation } from "@react-navigation/native";
+import { useColors } from "../utilities/Colors";
 import BackSvg from "../assets/svg/BackSvg";
 import NotificationSvg from "../assets/svg/NotificationSvg";
-import { GlobalStyles } from "../utilities/GlobalStyles";
+import { useGlobalStyles } from "../utilities/GlobalStyles";
+import PlusSvg from "../assets/svg/PlusSvg";
+import { Add } from "iconsax-react-nativejs";
 
 
 type ScreenProps = React.PropsWithChildren<{
@@ -13,11 +15,15 @@ type ScreenProps = React.PropsWithChildren<{
   isHome?: boolean;
   hasNotificationBtn?: boolean;
   hasBack?: boolean
+  hasAdd?: boolean
   onBack?: () => void;
   onNotificationPress?: () => void;
+  onAddPress?: () => void;
 }>;
 
-function Screen({ title, onBack, onNotificationPress, children, hasNotificationBtn = true, isHome = false,hasBack=true }: ScreenProps) {
+function Screen({ title, onBack, onNotificationPress, onAddPress,children, hasNotificationBtn = true, isHome = false,hasBack=true,hasAdd=false }: ScreenProps) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
   const safeAreaInsets = useSafeAreaInsets();
 
   return (
@@ -67,6 +73,13 @@ function Screen({ title, onBack, onNotificationPress, children, hasNotificationB
       </View>
 
       {children}
+
+      {hasAdd && <TouchableOpacity 
+      onPress={onAddPress}
+      style={{zIndex:100,position:'absolute',bottom:safeAreaInsets.bottom+80,left:10,width:50,height:50,borderRadius:25,backgroundColor:Colors.MainGreen,justifyContent:'center',alignItems:'center'}}>
+          <Add size={40} color={Colors.HoneyDew}/>
+      </TouchableOpacity>
+      }
     </View>
   );
 }

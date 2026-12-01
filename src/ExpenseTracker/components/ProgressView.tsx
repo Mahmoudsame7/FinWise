@@ -9,8 +9,8 @@ import Animated, {
   Easing,
 } from "react-native-reanimated"
 import { useEffect } from "react"
-import Colors from "../utilities/Colors"
-import { GlobalStyles } from "../utilities/GlobalStyles"
+import { useColors } from "../utilities/Colors";
+import { useGlobalStyles } from "../utilities/GlobalStyles";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle)
 
@@ -25,6 +25,8 @@ type ProgressViewProps = {
 }
 
 function ProgressView({ targetName,percentage, targetTextStyle,component, customStyle, innerCircleSize, innerCircleColor }: ProgressViewProps) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
   const size = innerCircleSize ?? 103
   const strokeWidth = 4
   const radius = (size - strokeWidth) / 2

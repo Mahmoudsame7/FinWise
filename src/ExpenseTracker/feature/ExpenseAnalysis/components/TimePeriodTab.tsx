@@ -1,6 +1,6 @@
 import { Text, TouchableOpacity, View } from "react-native"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
-import Colors from "../../../utilities/Colors"
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
+import { useColors } from "../../../utilities/Colors";
 
 
 type TimePeriodTabProps = {
@@ -11,6 +11,8 @@ type TimePeriodTabProps = {
 
 }
 function TimePeriodTab ({timespan,setTimespan,periods,containerStyle}:TimePeriodTabProps) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
     return (
          <View style={[{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: Colors.LightGreen, marginHorizontal: 20, height: 60, borderRadius: 22, paddingHorizontal: 5, gap: 5 }, containerStyle]}>
             {

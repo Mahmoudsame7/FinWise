@@ -1,21 +1,29 @@
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated"
 import CategoryIcon from "../../Categories/components/CategoryIcon"
 import { FlatList, Text, TouchableOpacity } from "react-native"
-import { GlobalStyles } from "../../../utilities/GlobalStyles"
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import { CategoriesData } from "../../../data/CategoriesData"
 import { WINDOW_WIDTH } from "../../../utilities/Constants"
-import Colors from "../../../utilities/Colors"
+import { useColors } from "../../../utilities/Colors";
 import { useEffect } from "react"
 
 type CategoryListProps = {
+    dropdownContainerStyle?:object,
+    dropdownValueKey?:string,
     setSelectedCategory: (item: any) => void;
     setShowList: (val: boolean) => void;
     showList: boolean,
     data: any []
-
 }
-function CategoryList({ setSelectedCategory, setShowList,showList,data }: CategoryListProps) {
+
+const CategoryItemHeight = 25
+
+function CategoryList({ setSelectedCategory, setShowList,showList,data,dropdownContainerStyle,dropdownValueKey }: CategoryListProps) {
+    const Colors = useColors();
+    const GlobalStyles = useGlobalStyles();
+    
   
+
     const categoryAnimatedHeight = useSharedValue(0);
     const categoryAnimatedBorderWidth = useSharedValue(0);
 
@@ -29,7 +37,7 @@ function CategoryList({ setSelectedCategory, setShowList,showList,data }: Catego
 
     useEffect(() => {
         categoryAnimatedHeight.value = withTiming(
-            showList ? 150 : 0,
+            showList ? data.length < 5 ? 90 : 150 : 0,
             { duration: 300 }
         );
         categoryAnimatedBorderWidth.value = withTiming(
@@ -40,7 +48,7 @@ function CategoryList({ setSelectedCategory, setShowList,showList,data }: Catego
         
     }, [showList]);
     return (
-       <Animated.View style={[{ width: WINDOW_WIDTH - 40, alignSelf: 'center', backgroundColor: Colors.LightGreen, borderRadius: 15,  borderColor: Colors.MainGreen,  marginTop: 10 }, animatedStyle]}>
+       <Animated.View style={[{ width: WINDOW_WIDTH - 40, alignSelf: 'center', backgroundColor: Colors.LightGreen, borderRadius: 15,  borderColor: Colors.MainGreen,  marginTop: 10 }, animatedStyle, dropdownContainerStyle]}>
                                     <FlatList
                                         style={{marginHorizontal:10,marginVertical:10}}
                                         data={data}
@@ -48,12 +56,13 @@ function CategoryList({ setSelectedCategory, setShowList,showList,data }: Catego
                                             return (
                                                 <TouchableOpacity
                                                     onPress={() => {
+                                                        console.log(item)
                                                         setSelectedCategory(item)
                                                         setShowList(false)
                                                     }}
-                                                    key={item.id} style={{ marginVertical: 5, flexDirection: 'row' }}>
-                                                    <CategoryIcon name={item.name} size={25} color={Colors.DarkGreenBar} />
-                                                <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 5, color: Colors.DarkGreenBar }}>{item.name}</Text>
+                                                    key={item.id} style={{ marginVertical: 5, flexDirection: 'row',height:CategoryItemHeight }}>
+                                                    <CategoryIcon name={item[`${dropdownValueKey}`]} size={CategoryItemHeight} color={Colors.DarkGreenBar} />
+                                                <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 5, color: Colors.DarkGreenBar }}>{item[`${dropdownValueKey}`]}</Text>
                                                 </TouchableOpacity>
                                             )
                                         }}
