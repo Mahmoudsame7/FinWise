@@ -12,6 +12,7 @@ import { Key } from "iconsax-react-nativejs";
 import { useState } from "react";
 import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import FormField from "../../../components/FormField";
+import { useThemeStore } from "../../../context/useThemeStore";
 
 
 
@@ -20,6 +21,7 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function PasswordSettings({navigation}:Props){
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
@@ -36,19 +38,19 @@ function PasswordSettings({navigation}:Props){
     return (
         <Screen title="Password Settings" onBack={() => { navigation.goBack() }} onNotificationPress={() => { navigation.navigate('Notifications') }}>
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: WINDOW_HEIGHT*0.07,paddingHorizontal:WINDOW_WIDTH*0.09, marginTop: 20,gap:30}}>
-                <FormField valueVisible={currentPasswordVisible} setValueVisible={setCurrentPasswordVisible}   fieldType="Password" title="Current Password" value={currentPassword} setValue={setCurrentPassword}/>
+                <FormField onChange={setCurrentPassword} valueVisible={currentPasswordVisible} setValueVisible={setCurrentPasswordVisible}   fieldType="Password" title="Current Password" value={currentPassword}/>
 
 
-                 <FormField valueVisible={newPasswordVisible} setValueVisible={setNewPasswordVisible}   fieldType="Password" title="New Password" value={newPassword} setValue={setNewPassword}/>
+                 <FormField onChange={setNewPassword} valueVisible={newPasswordVisible} setValueVisible={setNewPasswordVisible}   fieldType="Password" title="New Password" value={newPassword} />
 
-                  <FormField valueVisible={confirmPasswordVisible} setValueVisible={setConfirmPasswordVisible}   fieldType="Password" title="Confirm Password" value={confirmPassword} setValue={setConfirmPassword}/>
+                  <FormField onChange={setConfirmPassword} valueVisible={confirmPasswordVisible} setValueVisible={setConfirmPasswordVisible}   fieldType="Password" title="Confirm Password" value={confirmPassword}/>
             
 
                   <TouchableOpacity
                        
                        
-                        style={{height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 10,paddingHorizontal:5 }}>
-                            <Text style={{ ...GlobalStyles.textMedium15 }}>Change Password</Text>
+                        style={{height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 10,paddingHorizontal:5 }}>
+                            <Text style={{ ...GlobalStyles.textMedium15,color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Change Password</Text>
                         </TouchableOpacity>
             </View>
         </Screen>

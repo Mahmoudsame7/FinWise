@@ -18,6 +18,7 @@ import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoginFormValues, loginSchema } from "../types/loginTypes";
+import { useThemeStore } from "../../../context/useThemeStore";
 
 type Props = CompositeScreenProps<
     NativeStackScreenProps<BoardingParamList, "LoginScreen">,
@@ -27,7 +28,10 @@ type Props = CompositeScreenProps<
 
 
 function LoginScreen({ navigation }: Props) {
+    const {theme} = useThemeStore()
+    
     const Colors = useColors();
+    
     const GlobalStyles = useGlobalStyles();
 
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
@@ -152,8 +156,8 @@ function LoginScreen({ navigation }: Props) {
                         onPress={handleSubmit(handleSubmitForm)}
 
                         disabled={isSubmitting}
-                        style={{ height: 40, minWidth: 197, borderRadius: 20, opacity: isSubmitting ? 0.5 : 1, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', paddingHorizontal: 5 }}>
-                        {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textSemiBold20 }}>Log In</Text>}
+                        style={{ height: 40, minWidth: 197, borderRadius: 20, opacity: isSubmitting ? 0.5 : 1, backgroundColor: theme === 'light' ?   Colors.MainGreen : Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', paddingHorizontal: 5 }}>
+                        {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textSemiBold20, color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Log In</Text>}
                     </TouchableOpacity>
 
                     <TouchableOpacity>
@@ -165,14 +169,14 @@ function LoginScreen({ navigation }: Props) {
                             navigation.navigate("SignUpScreen")
                         }}
                         style={{ height: 40, minWidth: 197, borderRadius: 20, backgroundColor: Colors.LightGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', paddingHorizontal: 5 }}>
-                        <Text style={{ ...GlobalStyles.textSemiBold20 }}>Sign Up</Text>
+                        <Text style={{ ...GlobalStyles.textSemiBold20,color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Sign Up</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity onPress={() => {
                         UseBiometricAuth()
                     }}>
 
-                        <Text style={{ ...GlobalStyles.textSemiBold12, fontSize: 14 }}>Use <Text style={{ ...GlobalStyles.textSemiBold12, fontSize: 14, color: Colors.OceanBlue }}>Fingerprint</Text> To Access</Text>
+                        <Text style={{ ...GlobalStyles.textSemiBold12, fontSize: 14 }}>Use <Text style={{ ...GlobalStyles.textSemiBold12, fontSize: 14, color: Colors.LightMainGreen }}>Fingerprint</Text> To Access</Text>
                     </TouchableOpacity>
                 </View>
 

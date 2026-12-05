@@ -20,6 +20,7 @@ import { useAddTransaction } from "../../../hooks/useAddTransaction";
 import z from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useThemeStore } from "../../../context/useThemeStore";
 
 
 type Props = CompositeScreenProps<
@@ -61,6 +62,7 @@ export type CreateTransactionFormValues = z.infer<typeof createTransactionSchema
 
 
 function AddExpense({navigation}:Props){
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
@@ -271,8 +273,8 @@ function AddExpense({navigation}:Props){
                                     }
                                 )}
                           disabled={isSubmitting}
-                         style={{ height: 36, width: 169, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20 }}>
-                             {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15 }}>Save</Text>}
+                         style={{ height: 36, width: 169, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20 }}>
+                             {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15,color: theme=='light' ? Colors.Text : Colors.MainGreen }}>Save</Text>}
                         </TouchableOpacity>
 
 

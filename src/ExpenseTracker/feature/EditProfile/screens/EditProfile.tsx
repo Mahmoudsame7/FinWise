@@ -13,6 +13,7 @@ import { Controller, useForm } from "react-hook-form";
 import { UpdateUserFormValues, updateUserSchema } from "../types/editProfileTypes";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useUpdateProfile } from "../hooks/useUpdateProfile";
+import { useThemeStore } from "../../../context/useThemeStore";
 
 
 type Props = CompositeScreenProps<
@@ -20,6 +21,7 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function EditProfile({navigation}:Props){
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
@@ -147,16 +149,10 @@ function EditProfile({navigation}:Props){
                             <Switch onValueChange={()=>{
                                 setPushNotificationsEnabled(!pushNotificationsEnabled)
                             }}
-                                value={pushNotificationsEnabled} trackColor={{ true: Colors.MainGreen }} />
+                                value={pushNotificationsEnabled} trackColor={{  true: Colors.LightMainGreen }} />
                         </View>
 
-                        <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-                            <Text style={{...GlobalStyles.textMedium15}}>Dark Theme</Text>
-                            <Switch onValueChange={()=>{
-                                setDarkThemeEnabled(!darkThemeEnabled)
-                            }}
-                                value={darkThemeEnabled} trackColor={{ true: Colors.MainGreen }} />
-                        </View>
+                        
 
                          <TouchableOpacity
                        
@@ -171,8 +167,8 @@ function EditProfile({navigation}:Props){
                             
                         })}
                         disabled={isSubmitting}
-                        style={{height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 10,paddingHorizontal:5 }}>
-                            {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15 }}>Update Profile</Text>}
+                        style={{height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 10,paddingHorizontal:5 }}>
+                            {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15,color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Update Profile</Text>}
                         </TouchableOpacity>
                     </View>
                     </ScrollView>

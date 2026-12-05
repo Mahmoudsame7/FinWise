@@ -39,17 +39,17 @@ function CategoriesDropdown({selectedCategory,setSelectedCategory,dropdownData =
                                     }}
                                     style={{ height: 41, borderRadius: 15, backgroundColor: Colors.LightGreen, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, alignItems: 'center' }}>
                                     {selectedCategory == null || selectedCategory == "" || selectedCategory?.id == null ?
-                                        <Text style={{ ...GlobalStyles.textMedium13, color: Colors.DarkGreenBar }}>{placeholder}</Text> :
+                                        <Text style={{ ...GlobalStyles.textMedium13, color: Colors.DarkGreenText }}>{placeholder}</Text> :
                                         <View style={{ flexDirection: 'row' }}>
-                                            <CategoryIcon name={selectedCategory[`${dropdownValueKey}`]} color={Colors.DarkGreenBar} size={20} />
-                                            <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 5, color: Colors.DarkGreenBar }}>{selectedCategory[`${dropdownValueKey}`]}</Text>
+                                            <CategoryIcon name={selectedCategory[`${dropdownValueKey}`]} color={Colors.DarkGreenText} size={20} />
+                                            <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 5, color: Colors.DarkGreenText }}>{selectedCategory[`${dropdownValueKey}`]}</Text>
 
                                         </View>
                                     }
                                     {
                                         !selectedCategory || selectedCategory?.id == null || selectedCategory == "" ?
                                             <Animated.View style={[animatedCaret]}>
-                                                <ArrowDown2 size={20} color={Colors.DarkGreenBar} />
+                                                <ArrowDown2 size={20} color={Colors.DarkGreenText} />
                                             </Animated.View>
                                             :
 

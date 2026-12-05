@@ -38,9 +38,11 @@ import SignUpScreen from "../feature/Signup/screens/Signup";
 import AccountSetupScreen from "../feature/AccountSetup/screens/AccountSetupScreen";
 import AddTransaction from "../feature/AddTransaction/screens/AddTransaction";
 import ManageTransaction from "../feature/ManageTransaction/screens/ManageTransaction";
+import { useThemeStore } from "../context/useThemeStore";
 
 const Bottomtabs = createBottomTabNavigator<RootTabParamList>();
 function ExpenseBottomtabs() {
+    const {theme} = useThemeStore()
     const Colors = useColors();
 
   
@@ -57,7 +59,7 @@ function ExpenseBottomtabs() {
           return (
             <View
               style={{
-                backgroundColor: Colors.LightGreen,
+                backgroundColor: theme === 'light' ? Colors.LightGreen : Colors.DarkLightGreen,
                 height: WINDOW_HEIGHT * 0.1,
                 borderRadius: 50,
                 flexDirection: "row",
@@ -89,15 +91,15 @@ function ExpenseBottomtabs() {
                       style={{
                         width: 50,
                         height: 50,
-                        borderRadius: 25,
+                        borderRadius: 15,
                         justifyContent: "center",
                         alignItems: "center",
                         backgroundColor: focused
-                          ? Colors.MainGreen
+                          ? Colors.LightMainGreen
                           : "transparent",
                       }}
                     >
-                      <Icon />
+                      <Icon color={focused ? Colors.HoneyDew : Colors.DarkGreen} />
                     </TouchableOpacity>
                   )
                 }
@@ -358,10 +360,10 @@ function BoardingStack(){
           component={NotificationsScreen}
           />
        
-        {/* <BoardingStackNavigator.Screen
+        <BoardingStackNavigator.Screen
           name="AccountScreen"
           component={AccountSetupScreen}
-          /> */}
+          />
          
       </BoardingStackNavigator.Navigator>
     )

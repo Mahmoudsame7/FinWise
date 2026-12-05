@@ -50,7 +50,7 @@ function CategoriesScreen({ navigation }: Props) {
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: 40, marginTop: 30 }}>
         <View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-            <IncomeSvg />
+            <IncomeSvg color={Colors.Text} />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
           {summaryLoading ? <ActivityIndicator size={30} color={Colors.MainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${summary.totalBalance}</Text> }
@@ -58,27 +58,26 @@ function CategoriesScreen({ navigation }: Props) {
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-            <ExpensesSvg />
+            <ExpensesSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
           {summaryLoading ? <ActivityIndicator size={30} color={Colors.MainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${summary.totalExpense}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
-        <Text style={{ ...GlobalStyles.textRegular12, color: Colors.HoneyDew, marginHorizontal: 20 }}>30%</Text>
+        <Text style={{ ...GlobalStyles.textRegular12,  marginHorizontal: 20,color:Colors.IconHoneyDew }}>30%</Text>
         <View style={{ position: 'absolute', height: 27, right: 0, bottom: 0, backgroundColor: Colors.HoneyDew, width: '70%', borderRadius: 14, justifyContent: 'center', alignItems: 'flex-end' }}>
-          <Text style={{ ...GlobalStyles.textMedium13, color: 'black', marginHorizontal: 20 }}>$20,000.00</Text>
+          <Text style={{ ...GlobalStyles.textMedium13, marginHorizontal: 20 }}>$20,000.00</Text>
         </View>
       </View>
       <View style={{ marginTop: 10, gap: 5, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginHorizontal: 40 }}>
-        <CheckSvg />
+        <CheckSvg  color={Colors.Text}/>
         <Text style={{ ...GlobalStyles.textRegular15 }}>30% Of Your Expenses, Looks Good</Text>
       </View>
 
       <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
-        <ScrollView contentContainerStyle={{paddingBottom: WINDOW_HEIGHT*0.1+10}}>
+        <ScrollView contentContainerStyle={{paddingBottom: WINDOW_HEIGHT*0.1+10,flexGrow:1}}>
 
-          <View style={{ width: WINDOW_WIDTH - 50, alignSelf: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
 
             
             {
@@ -87,9 +86,11 @@ function CategoriesScreen({ navigation }: Props) {
                   <ActivityIndicator size={30} color={Colors.MainGreen}/>
               </View>
                 :
-              categories.map((item:any, index:any) => {
+               <View style={{ width: WINDOW_WIDTH - 50, alignSelf: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 12}}>
+
+              {categories.map((item:any, index:any) => {
                 return (
-                  <Animated.View entering={FadeIn} key={item.id} style={{ width: (WINDOW_WIDTH - 50) / 3 - 8, justifyContent: 'center', alignItems: 'center',marginVertical:8 }}>
+                  <View  key={item.id} style={{ width: (WINDOW_WIDTH - 50) / 3 - 8, justifyContent: 'center', alignItems: 'center',marginVertical:8 }}>
                     <TouchableOpacity 
                     onPress={()=>{
                     
@@ -105,23 +106,30 @@ function CategoriesScreen({ navigation }: Props) {
                     }}
                     style={{ width: '100%', height: 105, backgroundColor: Colors.LightBlue, borderRadius: 25, justifyContent: 'center', alignItems: 'center' }}>
                       
-                      <CategoryIcon name={item.title} size={60} color={Colors.HoneyDew}/>
+                      <CategoryIcon name={item.title} size={60} color={Colors.IconHoneyDew}/>
 
                     </TouchableOpacity>
                     <Text style={{ ...GlobalStyles.textMedium15, marginTop: 5, }} numberOfLines={1}>{item.title}</Text>
-                  </Animated.View>
+                  </View>
                 )
-              })
+              })}
+
+               <View style={{ width: (WINDOW_WIDTH - 50) / 3 - 8, justifyContent: 'center', alignItems: 'center' }}>
+                <TouchableOpacity onPress={()=>setModalVisible(true)} style={{ width: '100%', height: 105, backgroundColor: Colors.LightBlue, borderRadius: 25, justifyContent: 'center', alignItems: 'center' }}>
+                  <PlusSvg color={Colors.IconHoneyDew} width={50} height={50} />
+                </TouchableOpacity>
+                <Text style={{ ...GlobalStyles.textMedium15, marginTop: 5 }}>More</Text>
+              </View>
+
+              </View>
+
+                
+              
             }
 
-            <View style={{ width: (WINDOW_WIDTH - 50) / 3 - 8, justifyContent: 'center', alignItems: 'center' }}>
-              <TouchableOpacity onPress={()=>setModalVisible(true)} style={{ width: '100%', height: 105, backgroundColor: Colors.LightBlue, borderRadius: 25, justifyContent: 'center', alignItems: 'center' }}>
-                <PlusSvg color={Colors.HoneyDew} width={50} height={50} />
-              </TouchableOpacity>
-              <Text style={{ ...GlobalStyles.textMedium15, marginTop: 5 }}>More</Text>
-            </View>
+           
 
-          </View>
+          
 
 
         </ScrollView>

@@ -8,10 +8,10 @@ function SplashScreen(){
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
-    const {initialize,expenses,initializeApp} = useExpenseStore()
+    const {initializeApp} = useExpenseStore()
 
     return (
-    <View style={{flex:1,justifyContent:'center',alignItems:'center',backgroundColor:Colors.MainGreen}}>
+    <View style={{flex:1,justifyContent:'center',alignItems:'center',backgroundColor:Colors.LightMainGreen}}>
         <LottieView
             source={require("../../../assets/images/FinWiseAnimatedLogo.json")}
             autoPlay
@@ -21,7 +21,7 @@ function SplashScreen(){
                 initializeApp()
             }}
         />
-        <Text style={{...GlobalStyles.textSemiBold20,fontSize:60,color:Colors.HoneyDew}}>FinWise</Text>
+        <Text style={{...GlobalStyles.textSemiBold20,fontSize:60,color:Colors.IconHoneyDew}}>FinWise</Text>
         
       </View>
     )

@@ -8,6 +8,7 @@ import NotificationSvg from "../assets/svg/NotificationSvg";
 import { useGlobalStyles } from "../utilities/GlobalStyles";
 import PlusSvg from "../assets/svg/PlusSvg";
 import { Add } from "iconsax-react-nativejs";
+import { useExpenseStore } from "../context/useTransactionStore";
 
 
 type ScreenProps = React.PropsWithChildren<{
@@ -25,7 +26,8 @@ function Screen({ title, onBack, onNotificationPress, onAddPress,children, hasNo
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
   const safeAreaInsets = useSafeAreaInsets();
-
+  const {user} = useExpenseStore()
+  console.log(user)
   return (
     <View style={{ flex: 1, backgroundColor: Colors.MainGreen }}>
       <View
@@ -47,7 +49,7 @@ function Screen({ title, onBack, onNotificationPress, onAddPress,children, hasNo
             :
             <View>
               <Text style={{ ...GlobalStyles.textSemiBold20 }}>Hi, Welcome Back</Text>
-              <Text style={{ ...GlobalStyles.textMedium13 }}>Good Morning</Text>
+              <Text style={{ ...GlobalStyles.textMedium13 }}>Good Morning , {user.firstName}</Text>
             </View>
         }
 
@@ -76,7 +78,7 @@ function Screen({ title, onBack, onNotificationPress, onAddPress,children, hasNo
 
       {hasAdd && <TouchableOpacity 
       onPress={onAddPress}
-      style={{zIndex:100,position:'absolute',bottom:safeAreaInsets.bottom+80,left:10,width:50,height:50,borderRadius:25,backgroundColor:Colors.MainGreen,justifyContent:'center',alignItems:'center'}}>
+      style={{zIndex:100,position:'absolute',bottom:safeAreaInsets.bottom+80,left:10,width:50,height:50,borderRadius:25,backgroundColor:Colors.LightMainGreen,justifyContent:'center',alignItems:'center'}}>
           <Add size={40} color={Colors.HoneyDew}/>
       </TouchableOpacity>
       }

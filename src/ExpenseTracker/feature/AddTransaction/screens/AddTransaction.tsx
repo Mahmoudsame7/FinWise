@@ -21,6 +21,7 @@ import TransactionTypeRadio from "../../../components/TransactionTypeRadio";
 import z from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useThemeStore } from "../../../context/useThemeStore";
 // import { useAddExpense } from "../hooks/useAddExpense";
 
 type Props = NativeStackScreenProps<MainTabParamList>
@@ -55,6 +56,7 @@ export const createTransactionSchema = z
 export type CreateTransactionFormValues = z.infer<typeof createTransactionSchema>;
 
 function AddTransaction({ navigation }: Props) {
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
@@ -251,8 +253,8 @@ function AddTransaction({ navigation }: Props) {
                                     }
                                 )}
                                 disabled={isSubmitting}
-                                style={{ height: 36, width: 169, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20 }}>
-                                {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15 }}>Add Transaction</Text>}
+                                style={{ height: 36, width: 169, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20 }}>
+                                {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15,color: theme=='light' ? Colors.Text : Colors.MainGreen }}>Add Transaction</Text>}
                             </TouchableOpacity>
 
 

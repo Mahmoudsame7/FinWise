@@ -9,11 +9,13 @@ import FoodSvg from "../../../assets/svg/FoodSvg"
 import { useExpenseStore } from "../../../context/useTransactionStore"
 import { useMemo } from "react"
 import { getCategoryTotals, getIncomeLastWeek, getSpecificCategoryTotalsInPeriod } from "../../../utilities/TransactionHelpers"
+import { useThemeStore } from "../../../context/useThemeStore";
 
 type Props = {
   lastWeekRevenue: number
 }
 function HomeCard({lastWeekRevenue}:Props){
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
@@ -25,7 +27,9 @@ function HomeCard({lastWeekRevenue}:Props){
     
     
     return (
-         <View style={{flexDirection:'row',backgroundColor:Colors.MainGreen,width:WINDOW_WIDTH-40,alignSelf:'center',borderRadius:30}}>
+         <View style={{flexDirection:'row',
+         backgroundColor: Colors.LightMainGreen,
+         width:WINDOW_WIDTH-40,alignSelf:'center',borderRadius:30}}>
              
               <ProgressView
               customStyle={{backgroundColor:'transparent',flex:1}}
@@ -39,7 +43,7 @@ function HomeCard({lastWeekRevenue}:Props){
               }
               />
 
-              <View style={{width:3,backgroundColor:Colors.HoneyDew,marginVertical:15}}/>
+              <View style={{width:3,backgroundColor:Colors.IconHoneyDew,marginVertical:15}}/>
               <View style={{flex:3,marginVertical:15,justifyContent:'space-around',marginHorizontal:20}}>
 
                 <View style={{flexDirection:'row',alignItems:'center'}}>
@@ -52,7 +56,7 @@ function HomeCard({lastWeekRevenue}:Props){
                       <Text style={{...GlobalStyles.textSemiBold15,color:Colors.DarkGreen,marginHorizontal:10}}>${lastWeekRevenue}</Text>
                     </View>
                 </View>
-                <View style={{width: '100%', backgroundColor: Colors.HoneyDew, height:3}}/>
+                <View style={{width: '100%', backgroundColor: Colors.IconHoneyDew, height:3}}/>
                  <View style={{flexDirection:'row',alignItems:'center'}}>
                      <View style={{width:40,alignItems:'center'}}>
                          <FoodSvg />

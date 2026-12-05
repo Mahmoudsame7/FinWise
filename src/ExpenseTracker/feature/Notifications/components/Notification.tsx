@@ -19,20 +19,20 @@ function Notification({notification}:NotificationProps){
     const renderIcon = () => {
         switch(notification.type){
             case 'Update':
-                return <StarSvg width={25} height={25}/>
+                return <StarSvg width={25} height={25} color={Colors.Text}/>
             case 'Transaction':
-                return <DollarSvg width={30} height={30}/>
+                return <DollarSvg width={30} height={30} color={Colors.Text}/>
             case 'ExpenseRecord':
-                return<BottomRightArrowSvg width={20} height={20}/>
+                return<BottomRightArrowSvg width={20} height={20} color={Colors.Text}/>
             case 'Reminder':
-                return <NotificationSvg width={30} height={30}/>
+                return <NotificationSvg width={30} height={30} color={Colors.Text}/>
         }
             
     }
     return (
-        <View style={{flex:1,borderBottomColor:Colors.MainGreen,borderBottomWidth:1,paddingBottom:10,marginTop:12}}>
+        <View style={{flex:1,borderBottomColor:Colors.LightMainGreen,borderBottomWidth:1,paddingBottom:10,marginTop:12}}>
             <View style={{backgroundColor:Colors.HoneyDew,flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
-                <View style={{ width: 40, height: 40, borderRadius: 15, backgroundColor: Colors.MainGreen, alignItems: 'center', justifyContent: 'center' }}>
+                <View style={{ width: 40, height: 40, borderRadius: 15, backgroundColor: Colors.LightMainGreen, alignItems: 'center', justifyContent: 'center' }}>
                     {renderIcon()}
                 </View>
                 <View style={{flex:1,marginHorizontal:10}}>

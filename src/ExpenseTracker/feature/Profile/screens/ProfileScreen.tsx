@@ -26,7 +26,7 @@ function ProfileScreen({ navigation }: Props) {
     const GlobalStyles = useGlobalStyles();
     const {logout,user} = useExpenseStore()
     const { theme, toggleTheme } = useThemeStore()
-    console.log("user",user)
+    
     return (
         <Screen title="Profile" onBack={() => navigation.goBack()} onNotificationPress={() => navigation.navigate('Notifications')}>
             <View style={{ bottom: 0, left: 0, right: 0, position: 'absolute', height: WINDOW_HEIGHT * 0.8, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
@@ -46,15 +46,15 @@ function ProfileScreen({ navigation }: Props) {
 
 
                     <ProfileTile onPress={()=>navigation.navigate('EditProfile')} title="Edit Profile" iconComponent={
-                        <ProfileSvg color={Colors.HoneyDew} />
+                        <ProfileSvg color={Colors.IconHoneyDew} />
                     } />
 
                     <ProfileTile  title="Security" iconComponent={
-                        <SecuritySvg color={Colors.HoneyDew} />
+                        <SecuritySvg color={Colors.IconHoneyDew} />
                     } />
 
                     <ProfileTile onPress={()=>navigation.navigate('SettingsStack')} title="Settings" iconComponent={
-                        <SettingsSvg color={Colors.HoneyDew} />
+                        <SettingsSvg color={Colors.IconHoneyDew} />
                     } />
 
                     {/* <ProfileTile  title="Help" iconComponent={
@@ -63,21 +63,21 @@ function ProfileScreen({ navigation }: Props) {
 
                     {/* Light / dark switch. Tapping the row or the switch both toggle it. */}
                     <ProfileTile onPress={toggleTheme} title="Dark Mode" iconComponent={
-                        <Moon size={26} color={Colors.HoneyDew} variant="Bold" />
+                        <Moon size={26} color={Colors.IconHoneyDew} variant="Bold" />
                     } rightComponent={
-                        <Switch
-                            value={theme === 'dark'}
-                            onValueChange={toggleTheme}
-                            trackColor={{ false: Colors.LightGreen, true: Colors.MainGreen }}
-                            thumbColor={Colors.HoneyDew}
-                            ios_backgroundColor={Colors.LightGreen}
-                        />
+                        <View style={{alignItems:'center'}}>
+                            <Switch
+                                value={theme === 'dark'}
+                                onValueChange={toggleTheme}
+                                trackColor={{true: Colors.LightMainGreen, false: Colors.LightGreen}}
+                            />
+                        </View>
                     } />
 
                     <ProfileTile onPress={async ()=>{
                         await logout()
                     }} title="Logout" iconComponent={
-                        <LogoutSvg color={Colors.HoneyDew} />
+                        <LogoutSvg color={Colors.IconHoneyDew} />
                     } />
                 </View>
 

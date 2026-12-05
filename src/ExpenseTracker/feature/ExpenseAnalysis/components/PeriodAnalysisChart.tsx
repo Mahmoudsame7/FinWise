@@ -47,12 +47,12 @@ return (
               paddingHorizontal: 15
             }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', margin: 10, alignItems: 'center' }}>
-              <Text style={{ ...GlobalStyles.textMedium15 }}>Income & Expenses</Text>
+              <Text style={{ ...GlobalStyles.textMedium15,color:Colors.DarkGreenText }}>Income & Expenses</Text>
               <View style={{ flexDirection: 'row', gap: 5 }}>
-                <TouchableOpacity onPress={onSearchPress} style={{ backgroundColor: Colors.MainGreen, width: 25, height: 25, borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
+                <TouchableOpacity onPress={onSearchPress} style={{ backgroundColor: Colors.LightMainGreen, width: 25, height: 25, borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
                   <SearchSvg />
                 </TouchableOpacity>
-                <TouchableOpacity style={{ backgroundColor: Colors.MainGreen, width: 25, height: 25, borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
+                <TouchableOpacity style={{ backgroundColor: Colors.LightMainGreen, width: 25, height: 25, borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
                   <CalendarSvg />
                 </TouchableOpacity>
               </View>

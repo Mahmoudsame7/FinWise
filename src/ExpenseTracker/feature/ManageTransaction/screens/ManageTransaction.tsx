@@ -17,10 +17,12 @@ import { TransactionType } from "../../../types/Account";
 import { useModalStore } from "../../../components/Modals/useModalStore";
 // Same fields and rules as adding a transaction.
 import { createTransactionSchema, CreateTransactionFormValues } from "../../AddTransaction/screens/AddTransaction";
+import { useThemeStore } from "../../../context/useThemeStore";
 
 type Props = NativeStackScreenProps<MainTabParamList, "ManageTransaction">;
 
 function ManageTransaction({ navigation, route }: Props) {
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
     const { transaction } = route.params;
@@ -173,8 +175,8 @@ function ManageTransaction({ navigation, route }: Props) {
                                 <TouchableOpacity
                                     onPress={onSave}
                                     disabled={busy}
-                                    style={{ height: 36, width: 169, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center' }}>
-                                    {isUpdating ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15 }}>Save Changes</Text>}
+                                    style={{ height: 36, width: 169, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center' }}>
+                                    {isUpdating ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15, color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Save Changes</Text>}
                                 </TouchableOpacity>
 
                                 <TouchableOpacity

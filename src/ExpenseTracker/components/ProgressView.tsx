@@ -74,7 +74,7 @@ function ProgressView({ targetName,percentage, targetTextStyle,component, custom
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke={Colors.HoneyDew}
+            stroke={Colors.IconHoneyDew}
             strokeWidth={strokeWidth}
             fill={ innerCircleColor ?? Colors.LightBlue}
           />

@@ -29,6 +29,7 @@ import { TransactionType } from "../../../types/Account";
 import { QueryClient } from "@tanstack/react-query";
 import EmptyState from "../../../components/EmptyState";
 import SearchSvg from "../../../assets/svg/SearchSvg";
+import { useThemeStore } from "../../../context/useThemeStore";
 
 
 type Props = CompositeScreenProps<
@@ -36,6 +37,7 @@ type Props = CompositeScreenProps<
     NativeStackScreenProps<MainTabParamList>
 >;
 function SearchScreen({ navigation }: Props) {
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
@@ -154,9 +156,9 @@ function SearchScreen({ navigation }: Props) {
         <Screen title="Search" onBack={() => { navigation.goBack() }} onNotificationPress={() => { navigation.navigate('Notifications') }}>
             <TextInput
                 onChangeText={(val)=>setSearchTerm(val)}
-                style={{ ...GlobalStyles.textLight13, width: WINDOW_WIDTH - 30, alignSelf: 'center', backgroundColor: Colors.HoneyDew, borderRadius: 30, height: 34, marginTop: 20, paddingHorizontal: 10 }}
+                style={{ ...GlobalStyles.textLight13, color: Colors.DarkGreenText, width: WINDOW_WIDTH - 30, alignSelf: 'center', backgroundColor: Colors.LightGreen, borderRadius: 30, height: 34, marginTop: 20, paddingHorizontal: 10 }}
                 placeholder="Search..."
-                placeholderTextColor={"black"}
+                placeholderTextColor={Colors.DarkGreenText}
             />
 
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
@@ -181,20 +183,20 @@ function SearchScreen({ navigation }: Props) {
                             <Text style={{ ...GlobalStyles.textMedium15 }}>Report</Text>
                             <View style={{ flexDirection: 'row', gap: 25 }}>
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                                    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 1, borderColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center' }}>
+                                    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 1, borderColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center' }}>
                                         <TouchableOpacity onPress={() => {
                                             if (reportChoice == 'income') {
                                                 setReportChoice(null)
                                             } else {
                                                 setReportChoice(TransactionType.INCOME)
                                             }
-                                        }} style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1, borderColor: Colors.MainGreen, backgroundColor: reportChoice == 'income' ? Colors.MainGreen : 'transparent' }} />
+                                        }} style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1, borderColor: Colors.LightMainGreen, backgroundColor: reportChoice == 'income' ? Colors.LightMainGreen : 'transparent' }} />
                                     </View>
                                     <Text style={{ ...GlobalStyles.textRegular15 }}>Income</Text>
                                 </View>
 
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                                    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 1, borderColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center' }}>
+                                    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 1, borderColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center' }}>
                                         <TouchableOpacity
                                             onPress={() => {
                                                 if (reportChoice == 'expense') {
@@ -203,7 +205,7 @@ function SearchScreen({ navigation }: Props) {
                                                     setReportChoice(TransactionType.EXPENSE)
                                                 }
                                             }}
-                                            style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1, borderColor: Colors.MainGreen, backgroundColor: reportChoice == 'expense' ? Colors.MainGreen : 'transparent' }} />
+                                            style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1, borderColor: Colors.LightMainGreen, backgroundColor: reportChoice == 'expense' ? Colors.LightMainGreen : 'transparent' }} />
                                     </View>
                                     <Text style={{ ...GlobalStyles.textRegular15 }}>Expense</Text>
                                 </View>
@@ -212,14 +214,14 @@ function SearchScreen({ navigation }: Props) {
                         </View>
 
 
-                        <TouchableOpacity onPress={handleSearch} style={{ height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20,paddingHorizontal:5 }}>
-                            <Text style={{ ...GlobalStyles.textMedium15 }}>Search</Text>
+                        <TouchableOpacity onPress={handleSearch} style={{ height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20,paddingHorizontal:5 }}>
+                            <Text style={{ ...GlobalStyles.textMedium15, color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Search</Text>
                         </TouchableOpacity>
 
 
                         {isLoading ? 
                         <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-                            <ActivityIndicator size={30} color={Colors.MainGreen}/>
+                            <ActivityIndicator size={30} color={Colors.LightMainGreen}/>
                         </View>
                         :
                             <FlatList

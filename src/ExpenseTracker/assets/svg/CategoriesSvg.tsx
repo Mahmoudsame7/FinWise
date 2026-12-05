@@ -13,7 +13,7 @@ function CategoriesSvg(props:any) {
     >
       <Path
         d="M1 17.474L14.5 24 28 17.474M1 12.399l13.064 6.31a.988.988 0 00.85 0l13.075-6.322M1.752 7.825l12.496 6.068a.593.593 0 00.505 0l12.502-6.068a.419.419 0 00.17-.15.397.397 0 00-.17-.578l-12.502-6.04a.593.593 0 00-.505 0L1.752 7.124a.416.416 0 00-.152.149.396.396 0 00.152.551z"
-        stroke="black"
+        stroke={props.color ?? "black"}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"

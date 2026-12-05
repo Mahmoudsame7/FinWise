@@ -21,14 +21,14 @@ function Settings({navigation}:Props){
     return (
         <Screen title="Settings" onBack={() => { navigation.goBack() }} onNotificationPress={() => { navigation.navigate('Notifications') }}>
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: WINDOW_HEIGHT*0.02,paddingHorizontal:WINDOW_WIDTH*0.1, marginTop: 20 }}>
-                 <ProfileTile iconContainerStyle={{width:30,height:30,backgroundColor:Colors.MainGreen,borderRadius:15}} hasArrow={true} onPress={()=>navigation.navigate('NotificationSettings')} title="Notification Settings" iconComponent={
-                        <NotificationSvg color={Colors.HoneyDew} width={20} height={20}   />
+                 <ProfileTile iconContainerStyle={{width:30,height:30,backgroundColor:Colors.LightMainGreen,borderRadius:15}} hasArrow={true} onPress={()=>navigation.navigate('NotificationSettings')} title="Notification Settings" iconComponent={
+                        <NotificationSvg color={Colors.IconHoneyDew} width={20} height={20}   />
                     } />
-                <ProfileTile iconContainerStyle={{width:30,height:30,backgroundColor:Colors.MainGreen,borderRadius:15}} hasArrow={true} onPress={()=>navigation.navigate('PasswordSettings')} title="Password Settings" iconComponent={
-                        <Key size={20}  color={Colors.HoneyDew}/>
+                <ProfileTile iconContainerStyle={{width:30,height:30,backgroundColor:Colors.LightMainGreen,borderRadius:15}} hasArrow={true} onPress={()=>navigation.navigate('PasswordSettings')} title="Password Settings" iconComponent={
+                        <Key size={20}  color={Colors.IconHoneyDew}/>
                     } />
-                 <ProfileTile iconContainerStyle={{width:30,height:30,backgroundColor:Colors.MainGreen,borderRadius:15}} hasArrow={true} onPress={()=>navigation.navigate('DeleteAccount')} title="Delete Account" iconComponent={
-                        <ProfileSvg color={Colors.HoneyDew} width={20} height={20}   />
+                 <ProfileTile iconContainerStyle={{width:30,height:30,backgroundColor:Colors.LightMainGreen,borderRadius:15}} hasArrow={true} onPress={()=>navigation.navigate('DeleteAccount')} title="Delete Account" iconComponent={
+                        <ProfileSvg color={Colors.IconHoneyDew} width={20} height={20}   />
                     } />
             </View>
         </Screen>

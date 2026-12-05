@@ -15,6 +15,7 @@ import { AccountType } from "../../../types/Account";
 import z from "zod";
 import { useForm,Controller} from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useThemeStore } from "../../../context/useThemeStore";
 
 
 type Props = CompositeScreenProps<
@@ -50,6 +51,7 @@ export const createAccountSchema = z
 export type CreateAccountFormValues = z.infer<typeof createAccountSchema>;
 
 function AccountSetupScreen({navigation}:Props){
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
@@ -175,8 +177,8 @@ function AccountSetupScreen({navigation}:Props){
                            })}
 
                            disabled={isSubmitting}
-                            style={{ height: 40, minWidth: 197, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center',paddingHorizontal:5 }}>
-                                {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> :<Text style={{ ...GlobalStyles.textSemiBold20 }}>Finish Account</Text>}
+                            style={{ height: 40, minWidth: 197, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center',paddingHorizontal:5 }}>
+                                {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> :<Text style={{ ...GlobalStyles.textSemiBold20,color: theme == 'light' ? Colors.Text : Colors.MainGreen  }}>Finish Account</Text>}
                         </TouchableOpacity>
                     
                     <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center',gap:5}}>
@@ -186,7 +188,7 @@ function AccountSetupScreen({navigation}:Props){
                         <TouchableOpacity onPress={()=>{
                             navigation.popToTop()
                         }}>
-                                    <Text style={{ ...GlobalStyles.textLight13,color: Colors.OceanBlue }}>Log In</Text>
+                                    <Text style={{ ...GlobalStyles.textLight13,color: Colors.LightMainGreen }}>Log In</Text>
                                 </TouchableOpacity>
                         
                         </View>

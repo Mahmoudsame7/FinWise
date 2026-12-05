@@ -48,7 +48,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
         marginHorizontal: -8,
         
       },
-      frontColor: Colors.MainGreen,
+      frontColor: Colors.LightMainGreen,
     
       } ,
 
@@ -73,7 +73,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
         marginHorizontal:-(WINDOW_WIDTH*0.7)/4/3, //100,
         
       },
-      frontColor: Colors.MainGreen,
+      frontColor: Colors.LightMainGreen,
     },
     {
       value: Number((item.total_expense/1000).toFixed(2)),
@@ -96,7 +96,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
         marginHorizontal: -6,
         
       },
-      frontColor: Colors.MainGreen,
+      frontColor: Colors.LightMainGreen,
     },
     {
       value: Number((item.total_expense/1000).toFixed(2)),
@@ -121,7 +121,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
         marginHorizontal: -10,
         
       },
-      frontColor: Colors.MainGreen,
+      frontColor: Colors.LightMainGreen,
     },
     {
       value: Number((item.total_expense/1000).toFixed(2)),
@@ -163,7 +163,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: 40, marginTop: 30 }}>
         <View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-            <IncomeSvg />
+            <IncomeSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
           {totalSummaryLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${totalSummary.totalBalance}</Text>}
@@ -171,20 +171,20 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-            <ExpensesSvg />
+            <ExpensesSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
           {totalSummaryLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${totalSummary.totalExpense}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
-        <Text style={{ ...GlobalStyles.textRegular12, color: Colors.HoneyDew, marginHorizontal: 20 }}>30%</Text>
+        <Text style={{ ...GlobalStyles.textRegular12,  marginHorizontal: 20,color:Colors.IconHoneyDew }}>30%</Text>
         <View style={{ position: 'absolute', height: 27, right: 0, bottom: 0, backgroundColor: Colors.HoneyDew, width: '70%', borderRadius: 14, justifyContent: 'center', alignItems: 'flex-end' }}>
-          <Text style={{ ...GlobalStyles.textMedium13, color: 'black', marginHorizontal: 20 }}>$20,000.00</Text>
+          <Text style={{ ...GlobalStyles.textMedium13,  marginHorizontal: 20 }}>$20,000.00</Text>
         </View>
       </View>
       <View style={{ marginTop: 10, gap: 5, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginHorizontal: 40 }}>
-        <CheckSvg />
+        <CheckSvg color={Colors.Text}/>
         <Text style={{ ...GlobalStyles.textRegular15 }}>30% Of Your Expenses, Looks Good</Text>
       </View>
 

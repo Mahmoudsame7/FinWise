@@ -61,8 +61,8 @@ function CategoryList({ setSelectedCategory, setShowList,showList,data,dropdownC
                                                         setShowList(false)
                                                     }}
                                                     key={item.id} style={{ marginVertical: 5, flexDirection: 'row',height:CategoryItemHeight }}>
-                                                    <CategoryIcon name={item[`${dropdownValueKey}`]} size={CategoryItemHeight} color={Colors.DarkGreenBar} />
-                                                <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 5, color: Colors.DarkGreenBar }}>{item[`${dropdownValueKey}`]}</Text>
+                                                    <CategoryIcon name={item[`${dropdownValueKey}`]} size={CategoryItemHeight} color={Colors.DarkGreenText} />
+                                                <Text style={{ ...GlobalStyles.textMedium15, marginHorizontal: 5, color: Colors.DarkGreenText }}>{item[`${dropdownValueKey}`]}</Text>
                                                 </TouchableOpacity>
                                             )
                                         }}

@@ -6,6 +6,7 @@ import DateTimePicker, {
     DateTimePickerEvent,
 } from "@react-native-community/datetimepicker";
 import { useState } from "react";
+import { useThemeStore } from "../context/useThemeStore";
 
 type DateInputProps = {
     // show:boolean;
@@ -14,6 +15,7 @@ type DateInputProps = {
     setDate: (date:Date)=>void
 }
 function DateInput({date,setDate}:DateInputProps) {
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
@@ -42,8 +44,8 @@ function DateInput({date,setDate}:DateInputProps) {
                     setShow(!show)
                 }}
                 style={{ height: 41, borderRadius: 15, backgroundColor: Colors.LightGreen, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, alignItems: 'center' }}>
-                <Text style={{ ...GlobalStyles.textMedium13, color: Colors.DarkGreenBar }}>{date.toLocaleDateString()}</Text>
-                <View style={{ backgroundColor: Colors.MainGreen, width: 25, height: 25, borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ ...GlobalStyles.textMedium13, color: Colors.DarkGreenText }}>{date.toLocaleDateString()}</Text>
+                <View style={{ backgroundColor: Colors.LightMainGreen, width: 25, height: 25, borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
                     <CalendarSvg />
                 </View>
 
@@ -56,7 +58,9 @@ function DateInput({date,setDate}:DateInputProps) {
                     mode="date"
                     display={Platform.OS == 'ios' ? 'inline' : 'default'}
                     onChange={onChange}
-                    accentColor={Colors.MainGreen}
+                    accentColor={Colors.LightMainGreen}
+                    themeVariant={theme == 'light' ? 'light' : 'dark'}
+                    
                 />
             }
 

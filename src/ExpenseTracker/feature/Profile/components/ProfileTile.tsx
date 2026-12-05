@@ -17,7 +17,7 @@ function ProfileTile({title,iconComponent,onPress,hasArrow=false,iconContainerSt
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
     return (
-        <TouchableOpacity onPress={onPress} style={{ flexDirection: 'row',justifyContent:'space-between', alignItems: 'center', marginVertical: 15 }}>
+        <TouchableOpacity onPress={onPress} style={{ flexDirection: 'row',justifyContent:'space-between',alignItems: 'center', marginVertical: 15 }}>
             <View style={{flexDirection:'row',alignItems:'center'}}>
                 <View style={[{ width: 55, height: 55, borderRadius: 20, backgroundColor: Colors.LightBlue, justifyContent: 'center', alignItems: 'center'},iconContainerStyle]}>
                     {iconComponent}

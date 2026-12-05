@@ -10,7 +10,7 @@ export const useSummary = () => {
         // staleTime: 1000
         // staleTime: 60000,
        
-        staleTime: 60 * 60 * 1000
+        // staleTime: 60 * 60 * 1000
 
     })
 }

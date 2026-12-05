@@ -17,6 +17,7 @@ import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CreateUserFormValues, createUserSchema } from "../types/signupTypes";
+import { useThemeStore } from "../../../context/useThemeStore";
 
 type Props = CompositeScreenProps<
     NativeStackScreenProps<BoardingParamList, "SignUpScreen">,
@@ -26,10 +27,11 @@ type Props = CompositeScreenProps<
 
 
 function SignUpScreen({ navigation }: Props) {
+    const {theme} = useThemeStore()
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
-
-  
+    
+    
     
     const [passwordVisible, setPasswordVisible] = useState<boolean>(false)
     const [confirmPasswordVisible, setConfirmPasswordVisible] = useState<boolean>(false)
@@ -194,8 +196,8 @@ function SignUpScreen({ navigation }: Props) {
                                     })}
 
                                     disabled={isSubmitting}
-                                    style={{ height: 40, minWidth: 197, borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', paddingHorizontal: 5 }}>
-                                    {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textSemiBold20 }}>Sign Up</Text>}
+                                    style={{ height: 40, minWidth: 197, borderRadius: 20, backgroundColor: theme === 'light' ?   Colors.MainGreen : Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', paddingHorizontal: 5 }}>
+                                    {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textSemiBold20,color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Sign Up</Text>}
                                 </TouchableOpacity>
 
                                 <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 5 }}>
@@ -205,7 +207,7 @@ function SignUpScreen({ navigation }: Props) {
                                     <TouchableOpacity onPress={() => {
                                         navigation.goBack()
                                     }}>
-                                        <Text style={{ ...GlobalStyles.textLight13, color: Colors.OceanBlue }}>Log In</Text>
+                                        <Text style={{ ...GlobalStyles.textLight13, color: Colors.LightMainGreen }}>Log In</Text>
                                     </TouchableOpacity>
                                 </View>
                             </View>

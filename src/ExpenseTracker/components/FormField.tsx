@@ -79,11 +79,11 @@ function FormField({
                                 width: "100%",
                                 height: "100%",
                                 ...GlobalStyles.textMedium13,
-                                color: Colors.DarkGreenBar,
+                                color: Colors.DarkGreenText,
                             }}
                             value={value == null || value == 0 ? "" : String(value)}
                             onChangeText={onChange}
-                            keyboardType="decimal-pad"
+                           
                         />
                     </View>
                 );
@@ -96,7 +96,7 @@ function FormField({
                                 width: "100%",
                                 height: "100%",
                                 ...GlobalStyles.textMedium13,
-                                color: Colors.DarkGreenBar,
+                                color: Colors.DarkGreenText,
                             }}
                             value={value ?? ""}
                             onChangeText={onChange}
@@ -115,7 +115,7 @@ function FormField({
                                 ...GlobalStyles.textMedium13,
                                 color: !valueVisible
                                     ? "gray"
-                                    : Colors.DarkGreenBar,
+                                    : Colors.DarkGreenText,
                                 fontSize: 20,
                             }}
                             value={value ?? ""}
@@ -152,7 +152,7 @@ function FormField({
                             style={{
                                 width: "100%",
                                 ...GlobalStyles.textMedium13,
-                                color: Colors.DarkGreenBar,
+                                color: Colors.DarkGreenText,
                             }}
                             value={value ?? ""}
                             multiline

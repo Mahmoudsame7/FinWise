@@ -32,14 +32,14 @@ function NoifictionSettings({navigation}:Props){
                             <Switch onValueChange={()=>{
                                 setGeneralNotificationEnabled(!generalNotificationEnabled)
                             }}
-                                value={generalNotificationEnabled} trackColor={{ true: Colors.MainGreen }} />
+                                value={generalNotificationEnabled} trackColor={{ true: Colors.LightMainGreen }} />
                         </View>
                  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
                             <Text style={{...GlobalStyles.textMedium15}}>Transcation Update</Text>
                             <Switch onValueChange={()=>{
                                 setTransactionUpdateEnabled(!transactionUpdateEnabled)
                             }}
-                                value={transactionUpdateEnabled} trackColor={{ true: Colors.MainGreen }} />
+                                value={transactionUpdateEnabled} trackColor={{ true: Colors.LightMainGreen }} />
                         </View>
             </View>
         </Screen>

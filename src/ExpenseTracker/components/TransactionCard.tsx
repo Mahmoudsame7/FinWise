@@ -43,7 +43,7 @@ const transactionTime = new Intl.DateTimeFormat("en-US",{
             style={[{ width: WINDOW_WIDTH - 40, flexDirection: 'row', alignSelf: 'center', marginVertical: 12 }, containerStyle]}>
             <View style={{flexDirection:'row',flex:hasPeriod ? 2:1,justifyContent:'space-between',alignItems:'center'}}>
                 <View style={{ width: 50, height: 50, borderRadius: 18, backgroundColor: Colors.LightBlue, alignItems: 'center', justifyContent: 'center' }}>
-                    <CategoryIcon name={transaction.category.title} size={30} color={Colors.HoneyDew}/>
+                    <CategoryIcon name={transaction.category.title} size={30} color={Colors.IconHoneyDew}/>
                 </View>
                 <View style={{ justifyContent: 'space-around', gap: 2,width: isSearch ? ((WINDOW_WIDTH - 70)*1/3) : ((WINDOW_WIDTH - 40)*1/3) }}>
                     <Text style={{ ...GlobalStyles.textMedium15,color: Colors.DarkGreen }}>{transaction.title}</Text>

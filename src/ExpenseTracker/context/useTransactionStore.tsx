@@ -102,7 +102,11 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
 
   initializeApp: async () => {
       try {
- 
+        
+        
+
+        // await EncryptedStorage.clear();
+
         await TokenManager.initialize()
 
         const savedUser = await EncryptedStorage.getItem("USER")
