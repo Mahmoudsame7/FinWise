@@ -8,7 +8,6 @@ import Screen from "../../../components/Screen";
 import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import FormField from "../../../components/FormField";
 import { useCallback, useState } from "react";
-import EncryptedStorage from "react-native-encrypted-storage";
 import { useExpenseStore } from "../../../context/useTransactionStore";
 import { useAccountSetup } from "../hooks/useAccountSetup";
 import { AccountType } from "../../../types/Account";

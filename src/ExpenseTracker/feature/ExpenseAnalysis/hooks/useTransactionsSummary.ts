@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import {  GetAllTransactionsSummary, GetMonthTransactionsSummary, GetWeekTransactionsSummary, GetYearTransactionsSummary } from "../../../networking/services/TransactionsService"
 
 export const useTransactionsSummary = (
@@ -17,6 +17,9 @@ export const useTransactionsSummary = (
                 return GetAllTransactionsSummary()
             }
         },
-        staleTime: 60 * 60 * 1000
+        // While the next period loads, keep showing the previous one instead of going back to
+        // the loading state. The chart stays on screen and can animate to the new data.
+        placeholderData: keepPreviousData,
+        //staleTime: 60 * 60 * 1000
     })
 }

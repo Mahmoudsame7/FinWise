@@ -75,12 +75,7 @@ function AddExpense({navigation}:Props){
 
     const {data,isLoading,isError} = useCategories()
 
-    const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
-    const [selectedAccount,setSelectedAccount] = useState<Account|null>(null)
-    const [amount,setAmount] = useState("")
-    const [title,setTitle] = useState("")
-    const [note,setNote] = useState("")
-    const [date, setDate] = useState(new Date());
+   
     
     const {
             control,
@@ -113,30 +108,11 @@ function AddExpense({navigation}:Props){
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
                 <ScrollView contentContainerStyle={{ paddingBottom: WINDOW_HEIGHT * 0.1 + 20,flexGrow:1 }}>
                     {isLoading ? <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-                        <ActivityIndicator size={20} color={Colors.MainGreen}/>
+                        <ActivityIndicator size={20} color={Colors.LightMainGreen}/>
                     </View> :
                     <View style={{ flex:1,gap: 20,width: WINDOW_WIDTH - 40,alignSelf:'center' }}>
                         
-                        {/* <FormField  fieldType="Date" value={date} setValue={setDate} title="Date"/>
-
                         
-                        <FormField dropdownPlaceholder="Select Account"  fieldType="Dropdown" value={selectedAccount} setValue={setSelectedAccount} title="Account"  dropdownData={accounts!}/>
-
-                     
-                        <FormField  fieldType="Dropdown" value={selectedCategory} setValue={setSelectedCategory} title="Categories" dropdownData={data} dropdownValueKey="title"/>
-
-
-                      
-                        <FormField  fieldType="NumberInput" value={amount} setValue={setAmount} title="Amount"/>
-
-
-                       
-                        <FormField  fieldType="TextInput" value={title} setValue={setTitle} title="Expense Title"/>
-
-
-                      
-                        <FormField  fieldType="TextArea" value={note} setValue={setNote} title="Note" containerStyle={{flex:1}}/> */}
-
                         <Controller
                                 control={control}
                                 name="date"
@@ -151,7 +127,7 @@ function AddExpense({navigation}:Props){
                                     />
                                 )}
                             />
-                            {/* <FormField  fieldType="Date" value={date} setValue={setDate} title="Date"/> */}
+                            
 
 
                             <Controller
@@ -171,9 +147,7 @@ function AddExpense({navigation}:Props){
                                 )}
                             />
 
-                            {/* <FormField dropdownPlaceholder="Select Account"  fieldType="Dropdown" value={selectedAccount} setValue={setSelectedAccount} title="Account"  dropdownData={accounts!}/> */}
-
-
+                           
 
 
                             <Controller
@@ -194,9 +168,7 @@ function AddExpense({navigation}:Props){
                                 )}
                             />
 
-                            {/* <FormField  fieldType="Dropdown" value={selectedCategory} setValue={setSelectedCategory} title="Categories" dropdownData={data} dropdownValueKey="title"/> */}
-
-
+                           
 
                             <Controller
                                 control={control}
@@ -213,8 +185,7 @@ function AddExpense({navigation}:Props){
                                 )}
                             />
 
-                            {/* <FormField  fieldType="NumberInput" value={amount} setValue={setAmount} title="Amount"/> */}
-
+                           
 
 
                             <Controller
@@ -231,9 +202,7 @@ function AddExpense({navigation}:Props){
                                     />
                                 )}
                             />
-                            {/* <FormField  fieldType="TextInput" value={title} setValue={setTitle} title="Expense Title"/> */}
-
-
+                           
 
                             <Controller
                                 control={control}
@@ -250,8 +219,7 @@ function AddExpense({navigation}:Props){
                                     />
                                 )}
                             />
-                            {/* <FormField  fieldType="TextArea" value={note} setValue={setNote} title="Note" containerStyle={{flex:1}}/> */}
-
+                            
 
                          <TouchableOpacity 
                          onPress={handleSubmit(

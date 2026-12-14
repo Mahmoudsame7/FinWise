@@ -9,6 +9,9 @@ export const endpoints = {
   accounts: BASE_URL + "account",
   accounts_summary: BASE_URL + "account/summary",
   categories: BASE_URL+"category",
+  // The caller's own categories (CRUD). "available" = defaults + own, each with isDefault.
+  userCategories: BASE_URL+"user-category",
+  availableCategories: BASE_URL+"user-category/available",
   transactions:BASE_URL+'transaction',
   transactionByPeriod: BASE_URL+'transaction/period',
   transactionWeekSummary: BASE_URL+'transaction/week-summary',
@@ -16,4 +19,5 @@ export const endpoints = {
   transactionYearSummary: BASE_URL+'transaction/year-summary',
   transactionAllSummary: BASE_URL+'transaction/all-summary',
   searchTransactions: BASE_URL+'transaction/search',
+  transactionCategorySummary: BASE_URL+'transaction/category-summary',
 }

@@ -62,7 +62,7 @@ const transactions =
         if (!isFetchingNextPage) return null;
         return (
             <View style={{ paddingVertical: 20 }}>
-                <ActivityIndicator size="large" color={Colors.MainGreen} />
+                <ActivityIndicator size="large" color={Colors.LightMainGreen} />
             </View>
         );
     }, [isFetchingNextPage]);
@@ -70,7 +70,7 @@ const transactions =
     if(transactionsLoading){
         return (
         <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-            <ActivityIndicator size={100}  color={Colors.MainGreen}/> 
+            <ActivityIndicator size={100}  color={Colors.LightMainGreen}/> 
           </View>
         )
     }

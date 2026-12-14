@@ -142,7 +142,7 @@ function SearchScreen({ navigation }: Props) {
         if (!isFetchingNextPage) return null;
         return (
             <View style={{ paddingVertical: 20 }}>
-                <ActivityIndicator size="large" color={Colors.MainGreen} />
+                <ActivityIndicator size="large" color={Colors.LightMainGreen} />
             </View>
         );
     }, [isFetchingNextPage]);
@@ -165,7 +165,7 @@ function SearchScreen({ navigation }: Props) {
                 {/* <ScrollView contentContainerStyle={{ flexGrow:1,paddingBottom: WINDOW_HEIGHT * 0.1 + 20 }}> */}
                     {categoriesLoading ? 
                     <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-                    <ActivityIndicator size={20} color={Colors.MainGreen}/>
+                    <ActivityIndicator size={20} color={Colors.LightMainGreen}/>
                     </View>:
                     <View style={{ flex:1,marginBottom:WINDOW_HEIGHT * 0.1 + 10,gap: 20,width: WINDOW_WIDTH - 40,alignSelf:'center' }}>
                         

@@ -1,4 +1,4 @@
-import { ActivityIndicator, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { useColors } from "../../../utilities/Colors";
 import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import IncomeSvg from "../../../assets/svg/IncomeSvg";
@@ -12,13 +12,16 @@ import { CompositeScreenProps, useNavigation } from '@react-navigation/native';
 import { CategoriesData } from "../../../data/CategoriesData";
 import CategoryIcon from "../components/CategoryIcon";
 import { WINDOW_HEIGHT, WINDOW_WIDTH } from "../../../utilities/Constants";
-import ReactNativeModal from "react-native-modal";
-import { useMemo, useState } from "react";
-import { useExpenseStore } from "../../../context/useTransactionStore";
+import { useState } from "react";
 import { getTotalIncome, getTotalTransactions } from "../../../utilities/TransactionHelpers";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { useCategories } from "../../../hooks/useCategories";
 import { useSummary } from "../../../hooks/useSummary";
+import { useAddCategory, useDeleteCategory, useUpdateCategory } from "../../../hooks/useCategoryMutations";
+import { Category } from "../../../networking/services/CategoriesService";
+import CategoryFormModal from "../../../components/Modals/CategoryFormModal";
+import { useModalStore } from "../../../components/Modals/useModalStore";
+import PencilSvg from "../../../assets/svg/PencilSvg";
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<CategoriesParamList, "Categories">,
@@ -35,10 +38,35 @@ function CategoriesScreen({ navigation }: Props) {
 
 
 
+  // Add / edit modal. editing = the user category being renamed, null when adding.
   const [modalVisible,setModalVisible] = useState(false)
-  const [newCategory,setNewCategory] = useState<string | null>(null)
+  const [editing,setEditing] = useState<Category | null>(null)
 
-  const {addNewCategory} = useExpenseStore()
+  const addCategory = useAddCategory()
+  const updateCategory = useUpdateCategory()
+  const deleteCategory = useDeleteCategory()
+
+  const openAdd = () => {
+    setEditing(null)
+    setModalVisible(true)
+  }
+
+  // Only the user's own categories can be edited; app defaults are read-only.
+  const openEdit = (category: Category) => {
+    if (category.isDefault) return
+    setEditing(category)
+    setModalVisible(true)
+  }
+
+  const confirmDelete = (category: Category) => {
+    useModalStore.getState().confirm(
+      'Delete Category',
+      `Delete "${category.title}"? This can't be undone.`,
+      () => deleteCategory.mutate(category.id),
+      'Delete',
+      'danger',
+    )
+  }
   
   const {data:summary,isLoading:summaryLoading,isError:summaryError} = useSummary()
   const {data:categories,isLoading,isError} = useCategories()
@@ -53,7 +81,7 @@ function CategoriesScreen({ navigation }: Props) {
             <IncomeSvg color={Colors.Text} />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
-          {summaryLoading ? <ActivityIndicator size={30} color={Colors.MainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${summary.totalBalance}</Text> }
+          {summaryLoading ? <ActivityIndicator size={30} color={Colors.LightMainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${summary.totalBalance}</Text> }
         </View>
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
@@ -61,7 +89,7 @@ function CategoriesScreen({ navigation }: Props) {
             <ExpensesSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
-          {summaryLoading ? <ActivityIndicator size={30} color={Colors.MainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${summary.totalExpense}</Text>}
+          {summaryLoading ? <ActivityIndicator size={30} color={Colors.LightMainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${summary.totalExpense}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
@@ -83,18 +111,20 @@ function CategoriesScreen({ navigation }: Props) {
             {
               isLoading ? 
               <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-                  <ActivityIndicator size={30} color={Colors.MainGreen}/>
+                  <ActivityIndicator size={30} color={Colors.LightMainGreen}/>
               </View>
                 :
                <View style={{ width: WINDOW_WIDTH - 50, alignSelf: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 12}}>
 
-              {categories.map((item:any, index:any) => {
+              {(categories ?? []).map((item:Category) => {
                 return (
                   <View  key={item.id} style={{ width: (WINDOW_WIDTH - 50) / 3 - 8, justifyContent: 'center', alignItems: 'center',marginVertical:8 }}>
                     <TouchableOpacity 
+                    onLongPress={()=>openEdit(item)}
+                    delayLongPress={300}
                     onPress={()=>{
                     
-                      if(item.name == 'Savings'){
+                      if(item.title == 'Savings'){
                         navigation.navigate('SavingCategories')
                       }
                       else{
@@ -109,13 +139,25 @@ function CategoriesScreen({ navigation }: Props) {
                       <CategoryIcon name={item.title} size={60} color={Colors.IconHoneyDew}/>
 
                     </TouchableOpacity>
+                    {/* Edit badge on the user's own categories (long-press the tile works too) */}
+                    {!item.isDefault && (
+                      <Pressable
+                        onPress={()=>openEdit(item)}
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Edit ${item.title}`}
+                        style={({pressed})=>({ position: 'absolute', top: -6, right: -6, width: 30, height: 30, borderRadius: 15, backgroundColor: Colors.LightMainGreen, borderWidth: 2, borderColor: Colors.HoneyDew, justifyContent: 'center', alignItems: 'center', opacity: pressed ? 0.7 : 1 })}
+                      >
+                        <PencilSvg color={Colors.IconHoneyDew} width={15} height={15} />
+                      </Pressable>
+                    )}
                     <Text style={{ ...GlobalStyles.textMedium15, marginTop: 5, }} numberOfLines={1}>{item.title}</Text>
                   </View>
                 )
               })}
 
                <View style={{ width: (WINDOW_WIDTH - 50) / 3 - 8, justifyContent: 'center', alignItems: 'center' }}>
-                <TouchableOpacity onPress={()=>setModalVisible(true)} style={{ width: '100%', height: 105, backgroundColor: Colors.LightBlue, borderRadius: 25, justifyContent: 'center', alignItems: 'center' }}>
+                <TouchableOpacity onPress={openAdd} style={{ width: '100%', height: 105, backgroundColor: Colors.LightBlue, borderRadius: 25, justifyContent: 'center', alignItems: 'center' }}>
                   <PlusSvg color={Colors.IconHoneyDew} width={50} height={50} />
                 </TouchableOpacity>
                 <Text style={{ ...GlobalStyles.textMedium15, marginTop: 5 }}>More</Text>
@@ -137,46 +179,18 @@ function CategoriesScreen({ navigation }: Props) {
       </View>
       
 
-      <ReactNativeModal 
-      backdropOpacity={0.3}
-      
-      isVisible={modalVisible}
-      >
-        <View style={{width:WINDOW_WIDTH-70,alignSelf:'center',backgroundColor:Colors.HoneyDew,alignItems:'center',justifyContent:'center',borderRadius:10,paddingHorizontal:30,paddingVertical:50,gap:15,}}>
-          <Text style={{...GlobalStyles.textBold20}}>New Category</Text>
-          <View 
-          style={{width:'100%',backgroundColor:Colors.LightGreen,borderRadius:18,height:37}}>
-            <TextInput 
-            onChangeText={(val)=>setNewCategory(val)}
-            style={{marginHorizontal:20,height:'100%',...GlobalStyles.textMedium15}}
-            placeholderTextColor={Colors.MainGreen}
-            placeholder="Write..."
-            />
-          </View>
-
-          <TouchableOpacity 
-          onPress={()=>{
-            addNewCategory({
-              id: categories.length+1,
-              name: newCategory!
-            })
-            setModalVisible(false)
-          }}
-          style={{ height: 36, width: '60%', borderRadius: 20, backgroundColor: Colors.MainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center' }}>
-                            <Text style={{ ...GlobalStyles.textMedium15 }}>Save</Text>
-                        </TouchableOpacity>
-
-          <TouchableOpacity 
-          onPress={()=>{
-            
-            setModalVisible(false)
-          }}
-          style={{ height: 36, width: '60%', borderRadius: 20, backgroundColor: Colors.LightGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center' }}>
-                            <Text style={{ ...GlobalStyles.textMedium15 }}>Cancel</Text>
-                        </TouchableOpacity>
-          
-        </View>
-      </ReactNativeModal>
+      <CategoryFormModal
+        isVisible={modalVisible}
+        setIsVisible={setModalVisible}
+        mode={editing ? 'edit' : 'add'}
+        initialTitle={editing?.title ?? ''}
+        onSubmit={(title) =>
+          editing
+            ? updateCategory.mutateAsync({ id: editing.id, title })
+            : addCategory.mutateAsync({ title })
+        }
+        onDelete={editing ? () => confirmDelete(editing) : undefined}
+      />
 
 
     </Screen>

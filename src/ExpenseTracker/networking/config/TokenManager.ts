@@ -1,6 +1,6 @@
 // networking/auth/TokenManager.ts
 
-import EncryptedStorage from "react-native-encrypted-storage";
+import SecureStorage from "../../utilities/SecureStorage";
 
 type LogoutCallback = () => void;
 
@@ -15,8 +15,8 @@ const REFRESH_TOKEN_KEY = "refresh_token";
 export const TokenManager = {
 
     async initialize() {
-        accessToken = await EncryptedStorage.getItem(ACCESS_TOKEN_KEY);
-        refreshToken = await EncryptedStorage.getItem(REFRESH_TOKEN_KEY);
+        accessToken = await SecureStorage.getItem(ACCESS_TOKEN_KEY);
+        refreshToken = await SecureStorage.getItem(REFRESH_TOKEN_KEY);
     },
 
     async setTokens(
@@ -26,10 +26,10 @@ export const TokenManager = {
         accessToken = newAccessToken;
         refreshToken = newRefreshToken;
 
-        await EncryptedStorage.setItem(ACCESS_TOKEN_KEY, accessToken)
-        await EncryptedStorage.setItem(REFRESH_TOKEN_KEY, refreshToken)
+        await SecureStorage.setItem(ACCESS_TOKEN_KEY, accessToken)
+        await SecureStorage.setItem(REFRESH_TOKEN_KEY, refreshToken)
 
-        // await EncryptedStorage.multiSet([
+        // await SecureStorage.multiSet([
         //     [ACCESS_TOKEN_KEY, newAccessToken],
         //     [REFRESH_TOKEN_KEY, newRefreshToken],
         // ]);
@@ -47,8 +47,8 @@ export const TokenManager = {
         accessToken = null;
         refreshToken = null;
 
-        await EncryptedStorage.removeItem(ACCESS_TOKEN_KEY);
-        await EncryptedStorage.removeItem(REFRESH_TOKEN_KEY);
+        await SecureStorage.removeItem(ACCESS_TOKEN_KEY);
+        await SecureStorage.removeItem(REFRESH_TOKEN_KEY);
     },
 
     setLogoutCallback(callback: LogoutCallback) {

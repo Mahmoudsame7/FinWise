@@ -240,7 +240,7 @@ changed. Move to **B** only if you add an in-app theme setting or the remount be
 ## What was applied (Solution B)
 
 - **`context/useThemeStore.ts`** — zustand store with `theme: 'light' | 'dark'`, `toggleTheme()`
-  and `loadTheme()`. Starts from the system theme; the user's choice is saved in encrypted storage
+  and `loadTheme()`. Starts from the system theme; the user's choice is saved with `SecureStorage` (Keychain)
   and restored in `App.tsx` on launch.
 - **`utilities/Colors.tsx`** — `palette.light` / `palette.dark` with the same names, plus a new
   `Text` colour (default text). Dark accents are shifted slightly (e.g. `MainGreen` `#00D09E` →

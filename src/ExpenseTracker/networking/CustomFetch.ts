@@ -8,6 +8,11 @@ let refreshPromise: Promise<boolean> | null = null;
 
 async function refreshAccessToken(): Promise<boolean> {
 
+  // The "Log SMS Expense" Shortcut (ios/.../TokenStore.swift) refreshes tokens natively and
+  // saves them to the Keychain. Each refresh token works only once, so reload before refreshing
+  // instead of trusting the copy in memory.
+  await TokenManager.initialize();
+
   const refreshToken = TokenManager.getRefreshToken();
 
   if (!refreshToken) {

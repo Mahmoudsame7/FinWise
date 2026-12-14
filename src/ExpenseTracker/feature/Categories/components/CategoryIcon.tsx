@@ -1,4 +1,5 @@
-import { useColors } from "../../../utilities/Colors";
+import { Text } from "react-native";
+import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import FoodSvg from "../../../assets/svg/FoodSvg";
 import TransportSvg from "../../../assets/svg/TransportSvg";
 import MedicineSvg from "../../../assets/svg/MedicineSvg";
@@ -12,6 +13,8 @@ import CarSvg from "../../../assets/svg/CarSvg";
 import WeddingSvg from "../../../assets/svg/WeddingSvg";
 import PlaneSvg from "../../../assets/svg/PlaneSvg";
 import NewHouseSvg from "../../../assets/svg/NewHouseSvg";
+import ProfileSvg from "../../../assets/svg/ProfileSvg";
+import DefaultCategory from "../../../assets/svg/DefaultCategory";
 
 type CategoryIconProps = {
     name: string;
@@ -52,9 +55,9 @@ function CategoryIcon({ name,size,color }: CategoryIconProps) {
             return <PlaneSvg color={color} width={size} height={size} />
         case 'New House':
             return <NewHouseSvg color={color} width={size} height={size} />
-        
         default:
-            return <NewHouseSvg color={color} width={size} height={size} />
+            return <DefaultCategory color={color} width={size} height={size} />
+        
     }
 }
 export default CategoryIcon

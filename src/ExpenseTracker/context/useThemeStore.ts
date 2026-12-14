@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { Appearance } from "react-native";
-import EncryptedStorage from "react-native-encrypted-storage";
+import SecureStorage from "../utilities/SecureStorage";
 
 export type ThemeName = "light" | "dark";
 
@@ -21,12 +21,12 @@ export const useThemeStore = create<ThemeStore>((set, get) => ({
     toggleTheme: () => {
         const next: ThemeName = get().theme === "dark" ? "light" : "dark";
         set({ theme: next });
-        EncryptedStorage.setItem(THEME_KEY, next).catch(() => {});
+        SecureStorage.setItem(THEME_KEY, next).catch(() => {});
     },
 
     loadTheme: async () => {
         try {
-            const saved = await EncryptedStorage.getItem(THEME_KEY);
+            const saved = await SecureStorage.getItem(THEME_KEY);
             if (saved === "light" || saved === "dark") {
                 set({ theme: saved });
             }

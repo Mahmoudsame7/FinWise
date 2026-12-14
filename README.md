@@ -17,7 +17,7 @@ This is a **side project** built for learning and personal use, based on a finan
  
 - [React Native](https://reactnative.dev) — cross-platform mobile framework
 - [@react-native-community/cli](https://github.com/react-native-community/cli) — project bootstrapping
-- react-navigation, Zustand, react-native-encrypted-storage, react-native-gifted-charts, react-native-reanimated
+- react-navigation, Zustand, react-native-keychain, react-native-gifted-charts, react-native-reanimated
 
 ## 📱 Screenshots
 <img width="140" height="310"  alt="IMG_6880" src="https://github.com/user-attachments/assets/1ee411f2-cf3b-4798-8214-1c06187d7beb" />

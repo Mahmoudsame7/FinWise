@@ -11,6 +11,8 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		9C55A1C530C46BAE0034B122 /* LogSmsExpenseIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C55A1C330C46BAE0034B122 /* LogSmsExpenseIntent.swift */; };
+		9C55A1C630C46BAE0034B122 /* TokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C55A1C430C46BAE0034B122 /* TokenStore.swift */; };
 		9C6786832FE96E1C00F545AB /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9C6786812FE96E1C00F545AB /* Poppins-SemiBold.ttf */; };
 		9C6786842FE96E1C00F545AB /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9C67867D2FE96E1C00F545AB /* Poppins-Bold.ttf */; };
 		9C6786852FE96E1C00F545AB /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9C6786822FE96E1C00F545AB /* Poppins-Thin.ttf */; };
@@ -30,6 +32,8 @@
 		5DCACB8F33CDC322A6C60F78 /* libPods-ReactNativeSideExperiments.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ReactNativeSideExperiments.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = ReactNativeSideExperiments/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = ReactNativeSideExperiments/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		9C55A1C330C46BAE0034B122 /* LogSmsExpenseIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogSmsExpenseIntent.swift; sourceTree = "<group>"; };
+		9C55A1C430C46BAE0034B122 /* TokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenStore.swift; sourceTree = "<group>"; };
 		9C67867D2FE96E1C00F545AB /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		9C67867E2FE96E1C00F545AB /* Poppins-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Light.ttf"; sourceTree = "<group>"; };
 		9C67867F2FE96E1C00F545AB /* Poppins-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Medium.ttf"; sourceTree = "<group>"; };
@@ -54,6 +58,8 @@
 		13B07FAE1A68108700A75B9A /* ReactNativeSideExperiments */ = {
 			isa = PBXGroup;
 			children = (
+				9C55A1C330C46BAE0034B122 /* LogSmsExpenseIntent.swift */,
+				9C55A1C430C46BAE0034B122 /* TokenStore.swift */,
 				9C67867D2FE96E1C00F545AB /* Poppins-Bold.ttf */,
 				9C67867E2FE96E1C00F545AB /* Poppins-Light.ttf */,
 				9C67867F2FE96E1C00F545AB /* Poppins-Medium.ttf */,
@@ -270,6 +276,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9C55A1C530C46BAE0034B122 /* LogSmsExpenseIntent.swift in Sources */,
+				9C55A1C630C46BAE0034B122 /* TokenStore.swift in Sources */,
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

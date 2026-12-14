@@ -100,7 +100,7 @@ function ManageTransaction({ navigation, route }: Props) {
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
                 <ScrollView contentContainerStyle={{ paddingBottom: WINDOW_HEIGHT * 0.1 + 20, flexGrow: 1 }}>
                     {isLoading ? <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                        <ActivityIndicator size={20} color={Colors.MainGreen} />
+                        <ActivityIndicator size={20} color={Colors.LightMainGreen} />
                     </View> :
                         <View style={{ flex: 1, gap: 20, width: WINDOW_WIDTH - 40, alignSelf: 'center' }}>
 

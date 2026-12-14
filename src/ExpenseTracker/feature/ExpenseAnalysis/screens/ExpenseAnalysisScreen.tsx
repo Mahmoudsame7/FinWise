@@ -9,6 +9,8 @@ import ExpensesSvg from "../../../assets/svg/ExpensesSvg";
 import IncomeExpensePerPeriod from "../components/IncomeExpensePerPeriod";
 import TimePeriodTab from "../components/TimePeriodTab";
 import PeriodAnalysisChart from "../components/PeriodAnalysisChart";
+import VictoryPeriodAnalysisChart from "../components/VictoryPeriodAnalysisChart";
+import CategoryPieChart from "../components/CategoryPieChart";
 import TargetSection from "../../../components/TargetSection";
 import { AnalysisParamList, MainTabParamList } from "../../../navigator/types";
 import { CompositeScreenProps, useNavigation } from '@react-navigation/native';
@@ -19,6 +21,10 @@ import { useExpenseStore } from "../../../context/useTransactionStore";
 import { useTransactionsSummary } from "../hooks/useTransactionsSummary";
 import { useSummary } from "../../../hooks/useSummary";
 
+
+// Compare the charts: true = Victory Native XL (Skia), false = old react-native-gifted-charts.
+// Once Victory is confirmed smoother, delete the gifted-charts path and this flag.
+const USE_VICTORY_CHART = true;
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<AnalysisParamList, "Analysis">,
@@ -131,31 +137,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
     }
   }
 
-  // const totalIncome = useMemo(()=>{
-   
-  //     return getTotalIncome(expenses).toFixed(2)
-  //   },[expenses])
-  
-  
-  
-  //    const totalExpenses = useMemo(()=>{
-  //     return getTotalTransactions(expenses).toFixed(2)
-  //   },[expenses])
-
-
-   
-    
-        // const barData = useMemo(()=>{
-        //   if(timespan == 'daily'){
-        //   return generateDailyBarData(expenses)
-        //   }else if(timespan == 'weekly'){
-        //     return generateWeeklyBarData(expenses)
-        //   }else if(timespan == 'monthly'){
-        //     return generateMonthlyBarData(expenses)
-        //   }else if(timespan == 'yearly'){
-        //     return generateYearlyBarData(expenses)
-        //   }
-        // },[expenses,timespan])
+ 
 
   return (
     <Screen title="Analysis" onBack={() => navigation.goBack()} onNotificationPress={() => { navigation.navigate('Notifications') }}>
@@ -166,7 +148,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
             <IncomeSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
-          {totalSummaryLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${totalSummary.totalBalance}</Text>}
+          {totalSummaryLoading ? <ActivityIndicator color={Colors.IconHoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${totalSummary.totalBalance}</Text>}
         </View>
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
@@ -174,7 +156,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
             <ExpensesSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
-          {totalSummaryLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${totalSummary.totalExpense}</Text>}
+          {totalSummaryLoading ? <ActivityIndicator color={Colors.IconHoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${totalSummary.totalExpense}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
@@ -194,18 +176,28 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
 
           {isLoading ? 
           <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-            <ActivityIndicator size={100}  color={Colors.MainGreen}/> 
+            <ActivityIndicator size={100}  color={Colors.LightMainGreen}/> 
           </View>
           :
           <View>
+            {USE_VICTORY_CHART ?
+              <VictoryPeriodAnalysisChart
+                summary={summary}
+                timespan={timespan}
+                onSearchPress={()=>{navigation.navigate('Search')}}
+                onBarPress={(item)=>{console.log('Bar pressed', item)}}/>
+            :
             <PeriodAnalysisChart 
             data={formattedSummary} 
             timespan={timespan} 
             onSearchPress={()=>{navigation.navigate('Search')}}/>
+            }
             
 
           
             <IncomeExpensePerPeriod income={summary[0].period_total_income} expense={summary[0].period_total_expense}/>
+
+            <CategoryPieChart timespan={timespan}/>
           </View>
           }
           {/* target section */}

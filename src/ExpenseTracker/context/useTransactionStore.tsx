@@ -4,7 +4,7 @@ import { GenerateYearExpenses } from "../utilities/GenerateRandomData";
 import { getDailyTransactions, getMonthlyTransactions, getWeeklyTransactions } from "../utilities/TransactionHelpers";
 import { CategoriesData } from "../data/CategoriesData";
 import { SavingCategoriesData } from "../data/SavingCategoriesData";
-import EncryptedStorage from "react-native-encrypted-storage";
+import SecureStorage from "../utilities/SecureStorage";
 import * as GLOBALS from "../utilities/Constants"
 import { TokenManager } from "../networking/config/TokenManager";
 import { Account } from "../types/Account";
@@ -48,8 +48,8 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
     try{
       const {user,accessToken,refreshToken} = data;
 
-      await EncryptedStorage.setItem("FIRST_TIME","false")
-      await EncryptedStorage.setItem("USER",JSON.stringify(user))
+      await SecureStorage.setItem("FIRST_TIME","false")
+      await SecureStorage.setItem("USER",JSON.stringify(user))
 
       await TokenManager.setTokens(accessToken,refreshToken)
 
@@ -76,10 +76,10 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
 
     console.log("Removing USER");
 
-    await EncryptedStorage.removeItem("USER");
+    await SecureStorage.removeItem("USER");
 
     const userAfterRemove =
-      await EncryptedStorage.getItem("USER");
+      await SecureStorage.getItem("USER");
 
     console.log("USER AFTER REMOVE:", userAfterRemove);
 
@@ -105,12 +105,12 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
         
         
 
-        // await EncryptedStorage.clear();
+        // await SecureStorage.clear();
 
         await TokenManager.initialize()
 
-        const savedUser = await EncryptedStorage.getItem("USER")
-        const firstTimeUsage = await EncryptedStorage.getItem("FIRST_TIME")
+        const savedUser = await SecureStorage.getItem("USER")
+        const firstTimeUsage = await SecureStorage.getItem("FIRST_TIME")
    
         console.log('Saved User', savedUser)
         console.log('First Time', firstTimeUsage)

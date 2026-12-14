@@ -117,3 +117,16 @@ export const DeleteTransaction = async (id: string) => {
   });
   return response;
 };
+
+// Pie chart data: each category's share of income or expense over a period.
+// period: 'week' | 'month' | 'year' | 'all', type: 'expense' | 'income'.
+export const GetCategorySummary = async (period: string, type: string) => {
+  let response = await CustomFetch(
+    endpoints.transactionCategorySummary + `?period=${period}&type=${type}`,
+    {
+      method: "GET",
+      callerName: "Get category summary",
+    },
+  );
+  return response;
+};

@@ -38,7 +38,7 @@ function TransactionScreen({ navigation }: Props) {
 
             <View style={{ width: WINDOW_WIDTH - 40, backgroundColor: Colors.IconHoneyDew, borderRadius: 14, height: 75, alignSelf: 'center', marginTop: 20, justifyContent: 'center', alignItems: 'center' }}>
                 <Text style={{ ...GlobalStyles.textMedium15,color:'black'  }}>Total Balance</Text>
-                {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'black' }}>${summary.totalBalance}</Text>}
+                {isLoading ? <ActivityIndicator color={Colors.LightMainGreen} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'black' }}>${summary.totalBalance}</Text>}
             </View>
             <View style={{ width: WINDOW_WIDTH - 40, flexDirection: 'row', alignSelf: 'center', gap: 15, marginTop: 15 }}>
                 <TouchableOpacity onPress={() => {
@@ -52,7 +52,7 @@ function TransactionScreen({ navigation }: Props) {
                 } style={{ flex: 1, backgroundColor: transactionType == 'income' ? Colors.OceanBlue : Colors.IconHoneyDew, borderRadius: 14, height: 100, justifyContent: 'center', alignItems: 'center' }}>
                     <IncomeSvg color={transactionType == 'income' ? 'white':Colors.MainGreen} width={25} height={25} />
                     <Text style={{ ...GlobalStyles.textMedium15, color: transactionType == 'income' ? 'white' : 'black' }}>Income</Text>
-                    {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textSemiBold20, color: transactionType == 'income' ? 'white' : 'black' }}>${summary.totalIncome}</Text>}
+                    {isLoading ? <ActivityIndicator color={Colors.LightMainGreen} size={20}/> : <Text style={{ ...GlobalStyles.textSemiBold20, color: transactionType == 'income' ? 'white' : 'black' }}>${summary.totalIncome}</Text>}
                 </TouchableOpacity>
                 <TouchableOpacity
                     onPress={() => {
@@ -66,18 +66,16 @@ function TransactionScreen({ navigation }: Props) {
                     style={{ flex: 1, backgroundColor: transactionType == 'expense' ? Colors.OceanBlue : Colors.IconHoneyDew, borderRadius: 14, height: 100, justifyContent: 'center', alignItems: 'center' }}>
                     <ExpensesSvg color={transactionType == 'expense' ? 'white' : Colors.OceanBlue} width={25} height={25} />
                     <Text style={{ ...GlobalStyles.textMedium15, color: transactionType == 'expense' ? 'white' : 'black' }}>Expense</Text>
-                    {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textSemiBold20, color: transactionType == 'expense' ? 'white' : Colors.OceanBlue }}>${summary.totalExpense}</Text>}
+                    {isLoading ? <ActivityIndicator color={Colors.LightMainGreen} size={20}/> : <Text style={{ ...GlobalStyles.textSemiBold20, color: transactionType == 'expense' ? 'white' : Colors.OceanBlue }}>${summary.totalExpense}</Text>}
                 </TouchableOpacity>
             </View>
 
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: 30, marginTop: 20 }}>
                 <View style={{flex:1}}>
                     <TransactionsSectionList
-                        // sections={sections}
                         hasPeriod={false}
                         type={transactionType}
                         customContentContainerStyle={{paddingBottom: WINDOW_HEIGHT*0.1+10}}
-                        // onItemPress={(item) => console.log(item)}
                     />
                 </View>
             </View>

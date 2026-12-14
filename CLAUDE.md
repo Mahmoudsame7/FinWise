@@ -34,7 +34,7 @@ Node >= 22.11. After changing `babel.config.js` restart Metro with `npm start --
 - Server state: `@tanstack/react-query` v5
 - Client state: `zustand` (`context/useTransactionStore.tsx`, exported as `useExpenseStore`)
 - Forms: `react-hook-form` + `zod` v4 via `@hookform/resolvers/zod`
-- Secure storage: `react-native-encrypted-storage`
+- Secure storage: `react-native-keychain`, wrapped by `utilities/SecureStorage.ts` (`getItem` / `setItem` / `removeItem`) — use the wrapper, not Keychain directly
 - Charts: `react-native-gifted-charts`; animation: `react-native-reanimated` v4 + `react-native-worklets`
 - Biometrics: `react-native-biometrics`
 
@@ -51,12 +51,12 @@ hooks/                    # shared query/mutation hooks (useCategories, useSumma
 networking/
   CustomFetch.ts          # fetch wrapper: auth header, JSON parsing, 401 → refresh → retry
   endpoints.ts            # all API URLs
-  config/TokenManager.ts  # access/refresh tokens in memory + encrypted storage
+  config/TokenManager.ts  # access/refresh tokens in memory + Keychain (via SecureStorage)
   services/*Service.ts    # one async function per API call
 navigator/                # ExpenseNavigator.tsx (all stacks) + types.tsx (param lists)
 context/                  # zustand store
 types/                    # shared types (Account, AccountType, TransactionType, TransactionPeriod)
-utilities/                # Colors, GlobalStyles, Constants (WINDOW_WIDTH/HEIGHT), helpers
+utilities/                # Colors, GlobalStyles, SecureStorage, Constants (WINDOW_WIDTH/HEIGHT), helpers
 data/                     # legacy mock data (still used by savings screens)
 ```
 
@@ -83,8 +83,8 @@ data/                     # legacy mock data (still used by savings screens)
   `utilities/Colors` / `utilities/GlobalStyles`), then use `Colors.HoneyDew`,
   `GlobalStyles.textMedium15`, etc. Sizes relative to `WINDOW_WIDTH` / `WINDOW_HEIGHT`.
   No styling library.
-- **Dark mode:** the theme lives in `context/useThemeStore.ts` (`theme`, `toggleTheme`, saved in
-  encrypted storage; toggle is in Profile). Add new colours to both `palette.light` and
+- **Dark mode:** the theme lives in `context/useThemeStore.ts` (`theme`, `toggleTheme`, saved via
+  `SecureStorage`; toggle is in Profile). Add new colours to both `palette.light` and
   `palette.dark` in `utilities/Colors.tsx`. Don't hardcode `'white'`/`'black'`, and don't put
   `Colors` in a module-level `StyleSheet.create` — build styles inside the component
   (see `StatusModal.tsx`'s `makeStyles` + `useMemo`). GlobalStyles text styles include a colour,

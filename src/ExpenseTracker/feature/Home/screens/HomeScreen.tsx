@@ -53,7 +53,7 @@ function HomeScreen({ navigation }: Props) {
             <IncomeSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
-          {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${summary.totalBalance}</Text>}
+          {isLoading ? <ActivityIndicator color={Colors.IconHoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${summary.totalBalance}</Text>}
         </View>
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
@@ -61,7 +61,7 @@ function HomeScreen({ navigation }: Props) {
             <ExpensesSvg color={Colors.Text} />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
-          {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${summary.totalExpense}</Text>}
+          {isLoading ? <ActivityIndicator color={Colors.IconHoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${summary.totalExpense}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
@@ -79,7 +79,7 @@ function HomeScreen({ navigation }: Props) {
         {/* <ScrollView contentContainerStyle={{ paddingBottom: WINDOW_HEIGHT * 0.1 + 20 }}> */}
 
 
-          {isLoading ? <ActivityIndicator color={Colors.HoneyDew} size={20}/> : <HomeCard lastWeekRevenue={summary.lastWeekIncome}/> }
+          {isLoading ? <ActivityIndicator color={Colors.LightMainGreen} size={20}/> : <HomeCard lastWeekRevenue={summary.lastWeekIncome}/> }
 
           <TimePeriodTab periods={['Daily', 'Weekly', 'Monthly']} timespan={timespan} setTimespan={setTimespan} containerStyle={{ marginTop: 20 }} />
 

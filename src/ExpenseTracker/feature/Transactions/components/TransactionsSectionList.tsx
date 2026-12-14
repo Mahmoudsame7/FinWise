@@ -58,6 +58,9 @@ const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPerio
 
     if (!groups.has(key)) {
       groups.set(key, {
+        // Stable key per month. Without it SectionList keys sections by index, so when a new
+        // page or filter changes the sections it reuses old header cells at stale positions.
+        key,
         title: `${transaction.year} ${transaction.month}`,
         data: [],
       });
@@ -97,7 +100,7 @@ const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPerio
         if (!isFetchingNextPage) return null;
         return (
             <View style={{ paddingVertical: 20 }}>
-                <ActivityIndicator size="large" color={Colors.MainGreen} />
+                <ActivityIndicator size="large" color={Colors.LightMainGreen} />
             </View>
         );
     }, [isFetchingNextPage]);
@@ -125,8 +128,21 @@ const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPerio
   
   };
 
+  if(transactionsLoading){
+        return (
+        <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+            <ActivityIndicator size={100}  color={Colors.LightMainGreen}/> 
+          </View>
+        )
+    }
+
   return (
     <SectionList
+      // Remount when the filter changes so the list starts again from the top.
+      key={`${type ?? 'all'}-${categoryId ?? 'all'}`}
+      // Month headers are plain text with no background; pinned (the iOS default) they float
+      // over the cards, and the pinned positions go wrong as pages load.
+      stickySectionHeadersEnabled={false}
       contentContainerStyle={{...customContentContainerStyle}}
       style={[{ marginHorizontal: 20 },containerStyle]}
       sections={transactionsSections}
