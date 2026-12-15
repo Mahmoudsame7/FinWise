@@ -31,6 +31,15 @@ export const UpdateProfile = async (userId:string,data:any) => {
   return response;
 };
 
+export const ChangePassword = async (userId: string, data: { currentPassword: string; newPassword: string }): Promise<any> => {
+  let response = await CustomFetch(endpoints.changePassword+`/${userId}`, {
+    method: "PATCH",
+    bodyReq: data as any,
+    callerName: "Change Password",
+  });
+  return response;
+};
+
 export const RefreshToken = async (data:any) => {
     
   let response = await CustomFetch(endpoints.refresh_token, {

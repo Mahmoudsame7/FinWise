@@ -103,7 +103,7 @@ data/                     # legacy mock data (still used by savings screens)
   and throws the parsed error body on non-2xx responses.
 - Some screens still reference removed store fields/actions (`expenses`, `initialize`,
   `addNewCategory`) — check the store before relying on them.
-- Savings screens and settings sub-screens are UI-only with mock data.
+- Savings screens and settings sub-screens (except Password Settings) are UI-only with mock data.
 - There's lots of `console.log` debugging and commented-out code; leave unrelated code alone
   unless asked to clean it up.
 - `babel.config.js` must keep `react-native-reanimated/plugin` (it must stay in the plugins list).

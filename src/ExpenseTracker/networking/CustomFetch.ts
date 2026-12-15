@@ -137,7 +137,7 @@ export default async function CustomFetch(
           : {}),
       },
     });
-  };
+    };
 
     let response;
 
@@ -166,7 +166,7 @@ export default async function CustomFetch(
      /*
     * Access token expired
     */
-    if (jsonResponse.statusCode == 401) {
+    if (jsonResponse.statusCode == 401 && URL !== endpoints.login) {
 
       console.log("401 - Access token expired");
 

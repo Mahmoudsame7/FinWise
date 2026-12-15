@@ -70,7 +70,7 @@ Status legend: ✅ working against the API · 🧪 UI only / mock data · 🚧 p
 | Edit profile (PATCH `users/:id`) | ✅ | `feature/EditProfile` |
 | Settings menu | 🧪 | `feature/Settings/screens/Settings.tsx` |
 | Notification settings toggles | 🧪 | `NotificationSettings.tsx` |
-| Change password | 🧪 | `PasswordSettings.tsx` |
+| Change password | ✅ | `PasswordSettings.tsx`, `hooks/useChangePassword.ts` |
 | Delete account | 🧪 | `DeleteAccount.tsx` |
 | Notifications list | 🧪 | `feature/Notifications` |
 

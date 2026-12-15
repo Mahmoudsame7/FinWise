@@ -35,8 +35,7 @@ function EditProfile({navigation}:Props){
 
     const [pushNotificationsEnabled,setPushNotificationsEnabled] = useState(false)
     const [darkThemeEnabled,setDarkThemeEnabled] = useState(false)
-    const [modalVisible,setModalVisible] = useState(false)
-    const {mutate:UpdateUserProfile,isPending,error} = useUpdateProfile(user?.id || "",navigation,setModalVisible)
+    const {mutate:UpdateUserProfile,isPending} = useUpdateProfile(user?.id || "",navigation)
 
      const {
             control,

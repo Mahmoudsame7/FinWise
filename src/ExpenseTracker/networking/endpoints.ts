@@ -6,6 +6,7 @@ export const endpoints = {
   login: BASE_URL + "login",
   refresh_token: BASE_URL + "login/refresh-token",
   users: BASE_URL + "users",
+  changePassword:  BASE_URL + `users/change-password`,
   accounts: BASE_URL + "account",
   accounts_summary: BASE_URL + "account/summary",
   categories: BASE_URL+"category",

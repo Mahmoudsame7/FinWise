@@ -1,4 +1,4 @@
-import { Switch, Text, TouchableOpacity, View } from "react-native"
+import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native"
 import Screen from "../../../components/Screen"
 import { useColors } from "../../../utilities/Colors";
 import { MainTabParamList, ProfileParamList, SettingsParamList } from "../../../navigator/types";
@@ -13,6 +13,11 @@ import { useState } from "react";
 import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import FormField from "../../../components/FormField";
 import { useThemeStore } from "../../../context/useThemeStore";
+import { useExpenseStore } from "../../../context/useTransactionStore";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ChangePasswordFormValues, changePasswordSchema } from "../types/changePasswordTypes";
+import { useChangePassword } from "../hooks/useChangePassword";
 
 
 
@@ -25,32 +30,79 @@ function PasswordSettings({navigation}:Props){
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
 
-    const [currentPassword,setCurrentPassword] = useState<string|null>()
     const [currentPasswordVisible,setCurrentPasswordVisible] = useState<boolean>(false)
 
-    const [newPassword,setNewPassword] = useState<string|null>()
     const [newPasswordVisible,setNewPasswordVisible] = useState<boolean>(false)
 
-    const [confirmPassword,setConfirmPassword] = useState<string|null>()
     const [confirmPasswordVisible,setConfirmPasswordVisible] = useState<boolean>(false)
+
+    const user = useExpenseStore((state) => state.user)
+    const { mutate: changePassword, isPending } = useChangePassword(user?.id || "", navigation)
+
+    const { control, handleSubmit } = useForm<ChangePasswordFormValues>({
+        resolver: zodResolver(changePasswordSchema),
+        defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
+    });
 
 
     return (
         <Screen title="Password Settings" onBack={() => { navigation.goBack() }} onNotificationPress={() => { navigation.navigate('Notifications') }}>
             <View style={{ flex: 1, backgroundColor: Colors.HoneyDew, borderTopLeftRadius: 50, borderTopRightRadius: 50, paddingTop: WINDOW_HEIGHT*0.07,paddingHorizontal:WINDOW_WIDTH*0.09, marginTop: 20,gap:30}}>
-                <FormField onChange={setCurrentPassword} valueVisible={currentPasswordVisible} setValueVisible={setCurrentPasswordVisible}   fieldType="Password" title="Current Password" value={currentPassword}/>
+                <Controller
+                    control={control}
+                    name="currentPassword"
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <FormField
+                            fieldType="Password"
+                            title="Current Password"
+                            value={value}
+                            onChange={onChange}
+                            valueVisible={currentPasswordVisible}
+                            setValueVisible={setCurrentPasswordVisible}
+                            error={error?.message}
+                        />
+                    )}
+                />
 
 
-                 <FormField onChange={setNewPassword} valueVisible={newPasswordVisible} setValueVisible={setNewPasswordVisible}   fieldType="Password" title="New Password" value={newPassword} />
+                <Controller
+                    control={control}
+                    name="newPassword"
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <FormField
+                            fieldType="Password"
+                            title="New Password"
+                            value={value}
+                            onChange={onChange}
+                            valueVisible={newPasswordVisible}
+                            setValueVisible={setNewPasswordVisible}
+                            error={error?.message}
+                        />
+                    )}
+                />
 
-                  <FormField onChange={setConfirmPassword} valueVisible={confirmPasswordVisible} setValueVisible={setConfirmPasswordVisible}   fieldType="Password" title="Confirm Password" value={confirmPassword}/>
+                <Controller
+                    control={control}
+                    name="confirmPassword"
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <FormField
+                            fieldType="Password"
+                            title="Confirm Password"
+                            value={value}
+                            onChange={onChange}
+                            valueVisible={confirmPasswordVisible}
+                            setValueVisible={setConfirmPasswordVisible}
+                            error={error?.message}
+                        />
+                    )}
+                />
             
 
                   <TouchableOpacity
-                       
-                       
+                        onPress={handleSubmit(({ currentPassword, newPassword }) => changePassword({ currentPassword, newPassword }))}
+                        disabled={isPending}
                         style={{height: 36, minWidth: 169, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 10,paddingHorizontal:5 }}>
-                            <Text style={{ ...GlobalStyles.textMedium15,color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Change Password</Text>
+                            {isPending ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15,color: theme == 'light' ? Colors.Text : Colors.MainGreen }}>Change Password</Text>}
                         </TouchableOpacity>
             </View>
         </Screen>

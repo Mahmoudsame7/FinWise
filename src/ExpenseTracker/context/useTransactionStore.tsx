@@ -40,8 +40,9 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
   user: null,
   accounts: [],
   
-  updateUser: (user:any) => {
+  updateUser: async (user:any) => {
     set({user:user})
+    await SecureStorage.setItem("USER",JSON.stringify(user))
   },
 
   login: async ( data:any) => {
