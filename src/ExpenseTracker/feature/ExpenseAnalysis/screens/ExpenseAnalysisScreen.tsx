@@ -20,6 +20,9 @@ import { generateDailyBarData, generateMonthlyBarData, generateWeeklyBarData, ge
 import { useExpenseStore } from "../../../context/useTransactionStore";
 import { useTransactionsSummary } from "../hooks/useTransactionsSummary";
 import { useSummary } from "../../../hooks/useSummary";
+import { formatMoney, isWaitingForNetwork } from "../../../utilities/QueryHelpers";
+import OfflineEmptyState from "../../../components/OfflineEmptyState";
+import EmptyState from "../../../components/EmptyState";
 
 
 // Compare the charts: true = Victory Native XL (Skia), false = old react-native-gifted-charts.
@@ -35,11 +38,11 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
     const GlobalStyles = useGlobalStyles();
   const [timespan, setTimespan] = useState('daily')
 
-  const {data:summary,isError,isLoading} = useTransactionsSummary(timespan)
+  const {data:summary,isError,isLoading,fetchStatus} = useTransactionsSummary(timespan)
   const {data:totalSummary , error, isLoading:totalSummaryLoading} = useSummary()
     let formattedSummary;
 
-    if(!isLoading){
+    if(!isLoading && summary){
      if(timespan == 'daily'){
      formattedSummary = summary.flatMap((item:any)=>[
       {
@@ -148,7 +151,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
             <IncomeSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
-          {totalSummaryLoading ? <ActivityIndicator color={Colors.IconHoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${totalSummary.totalBalance}</Text>}
+          {totalSummaryLoading ? <ActivityIndicator color={Colors.IconHoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>{formatMoney(totalSummary?.totalBalance)}</Text>}
         </View>
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
@@ -156,7 +159,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
             <ExpensesSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
-          {totalSummaryLoading ? <ActivityIndicator color={Colors.IconHoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${totalSummary.totalExpense}</Text>}
+          {totalSummaryLoading ? <ActivityIndicator color={Colors.IconHoneyDew} size={20}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>{formatMoney(totalSummary?.totalExpense, "-")}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
@@ -178,6 +181,16 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
           <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
             <ActivityIndicator size={100}  color={Colors.LightMainGreen}/> 
           </View>
+          : !summary ?
+            // Not loaded: offline with nothing saved, or the request failed.
+            (isWaitingForNetwork({ data: summary, fetchStatus }) ?
+              <OfflineEmptyState subject="This analysis" />
+              :
+              <EmptyState
+                icon={<ExpensesSvg width={40} height={40} color={Colors.DarkGreen} />}
+                title="Couldn't load the analysis"
+                message="Something went wrong. Switch periods or come back later to try again."
+              />)
           :
           <View>
             {USE_VICTORY_CHART ?
@@ -195,7 +208,7 @@ function ExpenseAnalysisScreen({ navigation }: Props) {
             
 
           
-            <IncomeExpensePerPeriod income={summary[0].period_total_income} expense={summary[0].period_total_expense}/>
+            <IncomeExpensePerPeriod income={summary[0]?.period_total_income ?? 0} expense={summary[0]?.period_total_expense ?? 0}/>
 
             <CategoryPieChart timespan={timespan}/>
           </View>

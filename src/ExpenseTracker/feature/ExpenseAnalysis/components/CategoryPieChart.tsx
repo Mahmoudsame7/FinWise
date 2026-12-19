@@ -6,6 +6,7 @@ import { useGlobalStyles } from "../../../utilities/GlobalStyles";
 import { WINDOW_WIDTH } from "../../../utilities/Constants";
 import { TransactionType } from "../../../types/Account";
 import { useCategorySummary } from "../hooks/useCategorySummary";
+import { isWaitingForNetwork } from "../../../utilities/QueryHelpers";
 
 // Categories past this many are merged into one "Other" slice so the pie stays readable.
 const MAX_SLICES = 6;
@@ -22,7 +23,7 @@ function CategoryPieChart({ timespan }: CategoryPieChartProps) {
   const [type, setType] = useState<TransactionType>(TransactionType.EXPENSE);
   const [selected, setSelected] = useState<number | null>(null);
 
-  const { data, isLoading, isError } = useCategorySummary(timespan, type);
+  const { data, isLoading, isError, fetchStatus } = useCategorySummary(timespan, type);
 
   const slices = useMemo(() => {
     const categories = data?.categories ?? [];
@@ -107,6 +108,10 @@ function CategoryPieChart({ timespan }: CategoryPieChartProps) {
         <View style={{ height: size + 20, justifyContent: 'center', alignItems: 'center' }}>
           <ActivityIndicator size="large" color={Colors.LightMainGreen} />
         </View>
+      ) : isWaitingForNetwork({ data, fetchStatus }) ? (
+        <Text style={{ ...GlobalStyles.textRegular15, textAlign: 'center', marginVertical: 30 }}>
+          The category breakdown isn't available offline yet.
+        </Text>
       ) : isError ? (
         <Text style={{ ...GlobalStyles.textRegular15, textAlign: 'center', marginVertical: 30 }}>
           Couldn't load categories.

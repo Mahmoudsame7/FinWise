@@ -9,6 +9,8 @@ import { useCallback, useMemo, useState } from "react"
 import TransactionCard from "../../../components/TransactionCard"
 import { Transaction } from "../../Notifications/types/types"
 import { useTransactionsByPeriod } from "../hooks/useTransactionsByPeriod"
+import { isWaitingForNetwork } from "../../../utilities/QueryHelpers";
+import OfflineEmptyState from "../../../components/OfflineEmptyState";
 
 // How each tab reads in the empty-state message.
 const PERIOD_LABELS: Record<string, string> = {
@@ -27,6 +29,7 @@ function TrancactionsPerPeriod({  timespan }: TransactionsPerPeriodProps) {
      const {
   data,
   isLoading:transactionsLoading,
+  fetchStatus,
   fetchNextPage,
   hasNextPage,
   isFetchingNextPage,
@@ -66,6 +69,11 @@ const transactions =
             </View>
         );
     }, [isFetchingNextPage]);
+
+    // Offline, and this period's transactions were never loaded on this device.
+    if(isWaitingForNetwork({ data, fetchStatus })){
+        return <OfflineEmptyState subject="This period's transactions" />
+    }
 
     if(transactionsLoading){
         return (

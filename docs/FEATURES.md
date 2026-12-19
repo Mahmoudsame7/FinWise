@@ -84,6 +84,7 @@ Status legend: ✅ working against the API · 🧪 UI only / mock data · 🚧 p
 | Every successful query is saved to disk and restored on launch (kept for 7 days) | ✅ | `networking/config/queryClient.ts` (`PersistQueryClientProvider` in `App.tsx`) |
 | Offline, queries pause instead of failing, and refetch when the connection returns | ✅ | `onlineManager` + NetInfo |
 | Saved cache is encrypted (AES-256) | ✅ | `networking/config/QueryCacheStorage.ts` |
+| Screens opened offline for the first time (nothing saved) show `--` for amounts and a "Not available offline" message for lists, charts and dropdowns, then fill in when back online | ✅ | `utilities/QueryHelpers.ts` (`formatMoney`, `isWaitingForNetwork`), `components/OfflineEmptyState.tsx` |
 | Cache cleared on logout, so the next user can't see it | ✅ | `context/useTransactionStore.tsx` → `logout` |
 | Losing the connection during a token refresh doesn't log the user out | ✅ | `networking/CustomFetch.ts` |
 | Adding or editing transactions offline (saved and sent later) | 🚧 | not started: needs the backend to reject duplicate retries first |

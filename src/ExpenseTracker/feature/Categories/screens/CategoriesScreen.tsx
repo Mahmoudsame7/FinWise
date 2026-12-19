@@ -22,6 +22,8 @@ import { Category } from "../../../networking/services/CategoriesService";
 import CategoryFormModal from "../../../components/Modals/CategoryFormModal";
 import { useModalStore } from "../../../components/Modals/useModalStore";
 import PencilSvg from "../../../assets/svg/PencilSvg";
+import { formatMoney, isWaitingForNetwork } from "../../../utilities/QueryHelpers";
+import OfflineEmptyState from "../../../components/OfflineEmptyState";
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<CategoriesParamList, "Categories">,
@@ -69,7 +71,7 @@ function CategoriesScreen({ navigation }: Props) {
   }
   
   const {data:summary,isLoading:summaryLoading,isError:summaryError} = useSummary()
-  const {data:categories,isLoading,isError} = useCategories()
+  const {data:categories,isLoading,isError,fetchStatus:categoriesFetchStatus} = useCategories()
 
 
   return (
@@ -81,7 +83,7 @@ function CategoriesScreen({ navigation }: Props) {
             <IncomeSvg color={Colors.Text} />
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Balance</Text>
           </View>
-          {summaryLoading ? <ActivityIndicator size={30} color={Colors.LightMainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>${summary.totalBalance}</Text> }
+          {summaryLoading ? <ActivityIndicator size={30} color={Colors.LightMainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: 'white' }}>{formatMoney(summary?.totalBalance)}</Text> }
         </View>
         <View style={{ width: 2, backgroundColor: Colors.LightGreen }} />
         <View>
@@ -89,7 +91,7 @@ function CategoriesScreen({ navigation }: Props) {
             <ExpensesSvg color={Colors.Text}/>
             <Text style={{ ...GlobalStyles.textRegular12 }}>Total Expense</Text>
           </View>
-          {summaryLoading ? <ActivityIndicator size={30} color={Colors.LightMainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>-${summary.totalExpense}</Text>}
+          {summaryLoading ? <ActivityIndicator size={30} color={Colors.LightMainGreen}/> : <Text style={{ ...GlobalStyles.textBold24, color: Colors.OceanBlue }}>{formatMoney(summary?.totalExpense, "-")}</Text>}
         </View>
       </View>
       <View style={{ marginHorizontal: 40, height: 27, backgroundColor: 'black', borderRadius: 14, justifyContent: 'center', marginTop: 10 }}>
@@ -113,6 +115,8 @@ function CategoriesScreen({ navigation }: Props) {
               <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
                   <ActivityIndicator size={30} color={Colors.LightMainGreen}/>
               </View>
+                : isWaitingForNetwork({ data: categories, fetchStatus: categoriesFetchStatus }) ?
+              <OfflineEmptyState subject="Your categories" />
                 :
                <View style={{ width: WINDOW_WIDTH - 50, alignSelf: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 12}}>
 

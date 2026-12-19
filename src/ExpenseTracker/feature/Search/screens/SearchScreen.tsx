@@ -30,6 +30,8 @@ import { QueryClient } from "@tanstack/react-query";
 import EmptyState from "../../../components/EmptyState";
 import SearchSvg from "../../../assets/svg/SearchSvg";
 import { useThemeStore } from "../../../context/useThemeStore";
+import { isWaitingForNetwork } from "../../../utilities/QueryHelpers";
+import OfflineEmptyState from "../../../components/OfflineEmptyState";
 
 
 type Props = CompositeScreenProps<
@@ -81,6 +83,7 @@ function SearchScreen({ navigation }: Props) {
   refetch,
   isFetching,
   isLoading,
+  fetchStatus,
   hasNextPage,
   fetchNextPage,
   isFetchingNextPage,
@@ -232,7 +235,10 @@ function SearchScreen({ navigation }: Props) {
                                 onEndReachedThreshold={0.3}
                                 ListFooterComponent={ListFooter}
                                 ListEmptyComponent={
-                                    hasSearched ? (
+                                    isWaitingForNetwork({ data, fetchStatus }) ? (
+                                        // Searched while offline: runs once the connection is back.
+                                        <OfflineEmptyState subject="This search" />
+                                    ) : hasSearched ? (
                                         // Searched, but nothing matched.
                                         <EmptyState
                                             icon={<SearchSvg width={36} height={36} />}

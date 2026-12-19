@@ -6,6 +6,7 @@ import { CategoriesData } from "../../../data/CategoriesData"
 import { WINDOW_WIDTH } from "../../../utilities/Constants"
 import { useColors } from "../../../utilities/Colors";
 import { useEffect } from "react"
+import { useIsOnline } from "../../../hooks/useIsOnline";
 
 type CategoryListProps = {
     dropdownContainerStyle?:object,
@@ -13,13 +14,15 @@ type CategoryListProps = {
     setSelectedCategory: (item: any) => void;
     setShowList: (val: boolean) => void;
     showList: boolean,
-    data: any []
+    // Undefined while the options aren't loaded (e.g. categories offline on a first visit).
+    data?: any []
 }
 
 const CategoryItemHeight = 25
 
-function CategoryList({ setSelectedCategory, setShowList,showList,data,dropdownContainerStyle,dropdownValueKey }: CategoryListProps) {
+function CategoryList({ setSelectedCategory, setShowList,showList,data = [],dropdownContainerStyle,dropdownValueKey }: CategoryListProps) {
     const Colors = useColors();
+    const isOnline = useIsOnline();
     const GlobalStyles = useGlobalStyles();
     
   
@@ -52,6 +55,11 @@ function CategoryList({ setSelectedCategory, setShowList,showList,data,dropdownC
                                     <FlatList
                                         style={{marginHorizontal:10,marginVertical:10}}
                                         data={data}
+                                        ListEmptyComponent={
+                                            <Text style={{ ...GlobalStyles.textRegular12, color: Colors.DarkGreenText, textAlign: 'center', marginTop: 20 }}>
+                                                {isOnline ? "Nothing to choose from yet." : "Not available offline yet. It will load when you're back online."}
+                                            </Text>
+                                        }
                                         renderItem={({ item, index }) => {
                                             return (
                                                 <TouchableOpacity

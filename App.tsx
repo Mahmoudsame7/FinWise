@@ -24,6 +24,8 @@ import ModalsManager from './src/ExpenseTracker/components/Modals/ModalsManager'
 import { useThemeStore } from './src/ExpenseTracker/context/useThemeStore';
 import { useEffect } from 'react';
 import { queryCacheStorage } from './src/ExpenseTracker/networking/config/QueryCacheStorage';
+import SecureStorage from './src/ExpenseTracker/utilities/SecureStorage';
+import { deleteMMKV } from 'react-native-mmkv';
 
 
 function App() {
@@ -38,14 +40,24 @@ function App() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const cachedData = await queryCacheStorage.getItem('FINWISE_QUERY_CACHE');
-        console.log('Cached Data:', cachedData);
+        // const cachedData = await queryCacheStorage.getItem('FINWISE_QUERY_CACHE');
+        // console.log('Cached Data:', cachedData);
+        
+         const savedKey = await SecureStorage.getItem('query_cache_key');
+          if (savedKey) {
+             await SecureStorage.removeItem('query_cache_key');
+          }
+
+          // No key: either first launch, or Keychain was reset. A cache left from before can't be
+          // decrypted without its old key, so delete it and start empty.
+          deleteMMKV('finwise-query-cache');
+
       } catch (error) {
         console.error('Error fetching cached data:', error);
       }
     };
 
-    fetchData();
+    // fetchData();
   }, []);
   
 

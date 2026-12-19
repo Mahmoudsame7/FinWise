@@ -10,9 +10,11 @@ import { useExpenseStore } from "../../../context/useTransactionStore"
 import { useMemo } from "react"
 import { getCategoryTotals, getIncomeLastWeek, getSpecificCategoryTotalsInPeriod } from "../../../utilities/TransactionHelpers"
 import { useThemeStore } from "../../../context/useThemeStore";
+import { formatMoney } from "../../../utilities/QueryHelpers";
 
 type Props = {
-  lastWeekRevenue: number
+  // Undefined when the summary isn't loaded (e.g. offline first visit): shown as "--".
+  lastWeekRevenue?: number
 }
 function HomeCard({lastWeekRevenue}:Props){
     const {theme} = useThemeStore()
@@ -53,7 +55,7 @@ function HomeCard({lastWeekRevenue}:Props){
                    
                     <View style={{justifyContent:'center'}}>
                       <Text style={{...GlobalStyles.textRegular12,color:Colors.DarkGreen,marginHorizontal:10}}>Revenue Last Week</Text>
-                      <Text style={{...GlobalStyles.textSemiBold15,color:Colors.DarkGreen,marginHorizontal:10}}>${lastWeekRevenue}</Text>
+                      <Text style={{...GlobalStyles.textSemiBold15,color:Colors.DarkGreen,marginHorizontal:10}}>{formatMoney(lastWeekRevenue)}</Text>
                     </View>
                 </View>
                 <View style={{width: '100%', backgroundColor: Colors.IconHoneyDew, height:3}}/>

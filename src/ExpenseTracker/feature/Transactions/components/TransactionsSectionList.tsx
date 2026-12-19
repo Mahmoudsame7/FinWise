@@ -17,6 +17,8 @@ import { Section } from '../types/types';
 import { WINDOW_HEIGHT } from '../../../utilities/Constants';
 import { useTransactionsByPeriod } from '../../Home/hooks/useTransactionsByPeriod';
 import { TransactionType } from '../../../types/Account';
+import { isWaitingForNetwork } from "../../../utilities/QueryHelpers";
+import OfflineEmptyState from "../../../components/OfflineEmptyState";
 
 
 
@@ -42,6 +44,7 @@ const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPerio
   const {
   data,
   isLoading:transactionsLoading,
+  fetchStatus,
   fetchNextPage,
   hasNextPage,
   isFetchingNextPage,
@@ -129,6 +132,11 @@ const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPerio
    ) 
   
   };
+
+  // Offline, and these transactions were never loaded on this device.
+  if(isWaitingForNetwork({ data, fetchStatus })){
+    return <OfflineEmptyState subject="Your transactions" />
+  }
 
   if(transactionsLoading){
         return (
