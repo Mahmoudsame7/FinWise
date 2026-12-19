@@ -16,16 +16,18 @@ import {
 
 import ExpenseNavigator from './src/ExpenseTracker/navigator/ExpenseNavigator';
 import MultiStoryScreen from './src/StoryExample/MultiStoryScreen';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { persistOptions, queryClient } from './src/ExpenseTracker/networking/config/queryClient';
+import NetworkStatusModal from './src/ExpenseTracker/components/Modals/NetworkStatusModal';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import ModalsManager from './src/ExpenseTracker/components/Modals/ModalsManager';
 import { useThemeStore } from './src/ExpenseTracker/context/useThemeStore';
 import { useEffect } from 'react';
+import { queryCacheStorage } from './src/ExpenseTracker/networking/config/QueryCacheStorage';
 
 
 function App() {
   
-  const queryClient = new QueryClient()
   const { theme, loadTheme } = useThemeStore()
 
   // Restore the light/dark choice saved from the Profile toggle.
@@ -33,16 +35,31 @@ function App() {
     loadTheme()
   }, [loadTheme])
 
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const cachedData = await queryCacheStorage.getItem('FINWISE_QUERY_CACHE');
+        console.log('Cached Data:', cachedData);
+      } catch (error) {
+        console.error('Error fetching cached data:', error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  
+
   return (
     <SafeAreaProvider>
-        <QueryClientProvider client={queryClient}>
+        <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
       {/* <StoryNavigator/> */}
       <KeyboardProvider>
         <StatusBar barStyle={theme === 'dark' ? 'light-content' : 'dark-content'} />
         <ExpenseNavigator />
         <ModalsManager />
+        <NetworkStatusModal />
         </KeyboardProvider>
-      </QueryClientProvider>
+      </PersistQueryClientProvider>
    
     </SafeAreaProvider>
   );

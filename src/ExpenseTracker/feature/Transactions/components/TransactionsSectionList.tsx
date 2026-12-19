@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { ReactNode, useCallback, useMemo, useState } from 'react';
 import {
   SectionList,
   Text,
@@ -31,9 +31,11 @@ type Props = {
   hasPeriod?: boolean
   type?:TransactionType|null
   categoryId?:string|null
+  // Shown in place of the list when there are no transactions (e.g. an EmptyState).
+  emptyState?: ReactNode
 };
 
-const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPeriod=true,containerStyle,customContentContainerStyle }: Props) => {
+const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPeriod=true,containerStyle,customContentContainerStyle,emptyState }: Props) => {
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
   
@@ -143,7 +145,8 @@ const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPerio
       // Month headers are plain text with no background; pinned (the iOS default) they float
       // over the cards, and the pinned positions go wrong as pages load.
       stickySectionHeadersEnabled={false}
-      contentContainerStyle={{...customContentContainerStyle}}
+      // flexGrow lets the empty state fill the space and center.
+      contentContainerStyle={{...(emptyState ? { flexGrow: 1 } : {}), ...customContentContainerStyle}}
       style={[{ marginHorizontal: 20 },containerStyle]}
       sections={transactionsSections}
       keyExtractor={(item) => item.id}
@@ -155,6 +158,7 @@ const TransactionSectionList = ({ sections,type,categoryId, onItemPress,hasPerio
             onEndReached={handleOnEndReached}
             onEndReachedThreshold={0.8}
             ListFooterComponent={ListFooter}
+            ListEmptyComponent={emptyState ? <>{emptyState}</> : null}
     />
   );
 };

@@ -8,6 +8,7 @@ import SecureStorage from "../utilities/SecureStorage";
 import * as GLOBALS from "../utilities/Constants"
 import { TokenManager } from "../networking/config/TokenManager";
 import { Account } from "../types/Account";
+import { clearQueryCache } from "../networking/config/queryClient";
 
 
 
@@ -88,6 +89,8 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
       user: null,
     });
 
+    await clearQueryCache();
+
     console.log("LOGOUT COMPLETE");
 
   } catch (error) {
@@ -98,6 +101,9 @@ export const useExpenseStore = create<TransactionStore>((set,get) => ({
       firstTime: false,
       user: null,
     });
+
+    // Still remove the cached data, so the next user can't see it.
+    await clearQueryCache().catch(() => {});
   }
 },
 

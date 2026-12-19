@@ -19,61 +19,40 @@ async function refreshAccessToken(): Promise<boolean> {
     return false;
   }
 
-  try {
+  // Network errors are thrown to the caller: being offline must not end the session.
+  const response = await fetch(endpoints.refresh_token, {
+    method: "POST",
+    body: JSON.stringify({ refreshToken }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
-    let bodyReq = JSON.stringify({
-              refreshToken: refreshToken
-            })
-      console.log("Request:", endpoints.refresh_token);
-      console.log("Body:", JSON.stringify(bodyReq));
-      console.log('method',"POST")
-  
-
-     const response = await fetch(endpoints.refresh_token, {
-            method : "POST",
-            body: bodyReq,
-            headers: {
-            "Content-Type": "application/json"
-            }
-        })
-      
-    let jsonResponse ;
-     try {
-        jsonResponse = await response.json();
-    } catch (error) {
-        throw new Error("Invalid server response");
-    }
-
-    if(response.ok){
-
-        const {
-          accessToken,
-          refreshToken: newRefreshToken,
-        } = jsonResponse
-
-
-        await TokenManager.setTokens(
-          accessToken,
-          newRefreshToken
-        );
-
-        return true;
-    }else{
-      throw{
-        
-           ...jsonResponse
-        
-      }
-    } 
-
-  } catch (error) {
-
-    console.log("REFRESH TOKEN FAILED:", error);
-
+  // Only these mean the server rejected the refresh token (same rule as TokenStore.swift).
+  if (response.status === 400 || response.status === 401) {
     await TokenManager.logout();
-
     return false;
   }
+
+  if (!response.ok) {
+    throw new Error("Couldn't refresh the session");
+  }
+
+  let tokens;
+
+  try {
+    tokens = await response.json();
+  } catch (error) {
+    throw new Error("Invalid server response");
+  }
+
+  if (!tokens?.accessToken || !tokens?.refreshToken) {
+    throw new Error("Invalid server response");
+  }
+
+  await TokenManager.setTokens(tokens.accessToken, tokens.refreshToken);
+
+  return true;
 }
 
 
@@ -117,9 +96,7 @@ export default async function CustomFetch(
 
     const makeRequest = async (accessToken: string | null) => {
        console.log("Request:", finalURL);
-        console.log("Body:", JSON.stringify(bodyReq));
         console.log('method',method)
-        console.log('token',accessToken)
     return fetch(finalURL, {
       method,
 
@@ -161,8 +138,6 @@ export default async function CustomFetch(
         throw new Error("Invalid server response");
     }
 
-    console.log("Response:", jsonResponse);
-
      /*
     * Access token expired
     */
@@ -201,8 +176,6 @@ export default async function CustomFetch(
         console.log("NETWORK ERROR:", error);
         throw error;
     }
-
-    console.log(response)
 
     try {
         jsonResponse = await response.json();

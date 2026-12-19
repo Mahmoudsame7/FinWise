@@ -15,6 +15,7 @@ import { getTotalIncome, getTotalTransactions, groupTransactionsByMonth } from "
 import { useExpenseStore } from "../../../context/useTransactionStore"
 import { useSummary } from "../../../hooks/useSummary"
 import { useThemeStore } from "../../../context/useThemeStore";
+import EmptyState from "../../../components/EmptyState";
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<CategoriesParamList, "CategoryExpenses">,
@@ -69,6 +70,13 @@ function CategoryExpenses({navigation,route}:Props){
                                   categoryId={CategoryId}
                                  
                                   hasPeriod={false}
+                                  emptyState={
+                                    <EmptyState
+                                      icon={<ExpensesSvg width={40} height={40} color={Colors.LightMainGreen} />}
+                                      title={`No expenses in ${ScreenTitle} yet`}
+                                      message="Tap Add Expense to record your first one. Pull down to refresh."
+                                    />
+                                  }
                               />
                             </View> 
                           

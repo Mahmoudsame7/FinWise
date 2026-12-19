@@ -74,6 +74,62 @@ Status legend: ✅ working against the API · 🧪 UI only / mock data · 🚧 p
 | Delete account | 🧪 | `DeleteAccount.tsx` |
 | Notifications list | 🧪 | `feature/Notifications` |
 
+## Offline mode
+
+| Feature | Status | Where |
+|---|---|---|
+| Connection tracking with NetInfo, shared with React Query's `onlineManager` | ✅ | `networking/config/queryClient.ts` |
+| "You're offline" banner under the header of every screen while offline | ✅ | `components/OfflineBanner.tsx` (rendered by `Screen`), `hooks/useIsOnline.ts` |
+| "Back online" modal when the connection returns | ✅ | `components/Modals/NetworkStatusModal.tsx` |
+| Every successful query is saved to disk and restored on launch (kept for 7 days) | ✅ | `networking/config/queryClient.ts` (`PersistQueryClientProvider` in `App.tsx`) |
+| Offline, queries pause instead of failing, and refetch when the connection returns | ✅ | `onlineManager` + NetInfo |
+| Saved cache is encrypted (AES-256) | ✅ | `networking/config/QueryCacheStorage.ts` |
+| Cache cleared on logout, so the next user can't see it | ✅ | `context/useTransactionStore.tsx` → `logout` |
+| Losing the connection during a token refresh doesn't log the user out | ✅ | `networking/CustomFetch.ts` |
+| Adding or editing transactions offline (saved and sent later) | 🚧 | not started: needs the backend to reject duplicate retries first |
+
+Change `buster` in `persistOptions` whenever the shape of cached API data changes; old caches
+are then discarded instead of being read with the wrong shape.
+
+### Why the cache is stored this way
+
+**Keychain (iOS) and Keystore (Android) already store data securely. Why add MMKV?**
+
+Keychain is built for small secrets such as tokens and passwords, not for a cache that is rewritten
+often. The persister saves the whole cache as one value, up to about once a second while data
+changes, and with months of transactions that can be a few MB.
+
+| | Keychain / Keystore | MMKV |
+|---|---|---|
+| Built for | Small secrets (a few hundred bytes) | App data of any size |
+| Write speed | Slow. On iOS each write goes through a system service, and on Android each value is encrypted through Keystore | Very fast, using a memory-mapped file |
+| Large values | Not designed for them. On Android, react-native-keychain keeps the encrypted values in a preferences file that is loaded into memory as a whole | Fine with megabytes |
+| After uninstall (iOS) | Data stays on the device | Deleted with the app |
+
+Writing the cache to Keychain every second would be slow and could freeze the UI. So each storage
+does what it is good at: Keychain holds one 32-character key, and MMKV holds the cache, encrypted
+with that key.
+
+**Why generate a random encryption key instead of using a fixed one?**
+
+A fixed key would have to be written in the JavaScript code, which ships inside the app:
+
+- Anyone can unpack the IPA or APK and read the key from the bundle (Hermes bytecode still contains
+  plain strings).
+- Every install would share the same key, so finding it once would unlock every user's cache file,
+  from a backup, a rooted phone or a copied file.
+
+A fixed key would only hide the data, not protect it. The random key is different for each install
+and is stored only in Keychain / Keystore, so only this app on this device can read it. A copied
+cache file is useless without that device's key.
+
+If the key is missing (first launch, or Keychain was reset), the old cache file can't be decrypted,
+so it is deleted and a new, empty cache is created with a new key.
+
+**What this doesn't protect against:** someone with full control of an unlocked, rooted or
+jailbroken phone while the app is running can read the data from memory, as with any app. The goal
+is protecting the file when it is copied off the device.
+
 ## UI / UX
 
 - Custom floating bottom tab bar (Home, Analysis, Transactions, Categories, Profile) with SVG icons

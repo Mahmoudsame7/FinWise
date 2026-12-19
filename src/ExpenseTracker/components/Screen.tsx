@@ -9,6 +9,7 @@ import { useGlobalStyles } from "../utilities/GlobalStyles";
 import PlusSvg from "../assets/svg/PlusSvg";
 import { Add } from "iconsax-react-nativejs";
 import { useExpenseStore } from "../context/useTransactionStore";
+import OfflineBanner from "./OfflineBanner";
 
 
 type ScreenProps = React.PropsWithChildren<{
@@ -27,7 +28,6 @@ function Screen({ title, onBack, onNotificationPress, onAddPress,children, hasNo
     const GlobalStyles = useGlobalStyles();
   const safeAreaInsets = useSafeAreaInsets();
   const {user} = useExpenseStore()
-  console.log(user)
   return (
     <View style={{ flex: 1, backgroundColor: Colors.MainGreen }}>
       <View
@@ -73,6 +73,8 @@ function Screen({ title, onBack, onNotificationPress, onAddPress,children, hasNo
           </TouchableOpacity>
         }
       </View>
+
+      <OfflineBanner />
 
       {children}
 
