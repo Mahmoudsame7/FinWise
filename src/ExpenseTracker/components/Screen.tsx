@@ -9,6 +9,7 @@ import { useGlobalStyles } from "../utilities/GlobalStyles";
 import PlusSvg from "../assets/svg/PlusSvg";
 import { Add } from "iconsax-react-nativejs";
 import { useExpenseStore } from "../context/useTransactionStore";
+import PendingSyncButton from "./PendingSyncButton";
 import OfflineBanner from "./OfflineBanner";
 
 
@@ -55,7 +56,8 @@ function Screen({ title, onBack, onNotificationPress, onAddPress,children, hasNo
 
         <Text style={GlobalStyles.title}>{title}</Text>
 
-        {
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          {hasNotificationBtn && <PendingSyncButton />}
           <TouchableOpacity
             onPress={onNotificationPress}
             disabled={hasNotificationBtn == false}
@@ -71,7 +73,7 @@ function Screen({ title, onBack, onNotificationPress, onAddPress,children, hasNo
           >
             {hasNotificationBtn == true && <NotificationSvg />}
           </TouchableOpacity>
-        }
+        </View>
       </View>
 
       <OfflineBanner />

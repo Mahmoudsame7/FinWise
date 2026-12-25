@@ -240,7 +240,7 @@ function AddExpense({navigation}:Props){
                                         console.log("FORM ERRORS", errors);
                                     }
                                 )}
-                          disabled={isSubmitting}
+                          disabled={isSubmitting || isPending}
                          style={{ height: 36, width: 169, borderRadius: 20, backgroundColor: Colors.LightMainGreen, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginTop: 20 }}>
                              {isPending || isSubmitting ? <ActivityIndicator size={10} color={Colors.DarkGreen} /> : <Text style={{ ...GlobalStyles.textMedium15,color: theme=='light' ? Colors.Text : Colors.MainGreen }}>Save</Text>}
                         </TouchableOpacity>

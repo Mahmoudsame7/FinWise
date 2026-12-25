@@ -15,6 +15,8 @@ import { CompositeScreenProps } from '@react-navigation/native';
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import Screen from "../../../components/Screen";
 import { useExpenseStore } from "../../../context/useTransactionStore";
+import { usePendingTransactions } from "../../../hooks/useOutbox";
+import { useModalStore } from "../../../components/Modals/useModalStore";
 
 type Props = CompositeScreenProps<
     NativeStackScreenProps<ProfileParamList, "Profile">,
@@ -25,6 +27,7 @@ function ProfileScreen({ navigation }: Props) {
     const Colors = useColors();
     const GlobalStyles = useGlobalStyles();
     const {logout,user} = useExpenseStore()
+    const pendingTransactions = usePendingTransactions()
     const { theme, toggleTheme } = useThemeStore()
     
     return (
@@ -75,6 +78,15 @@ function ProfileScreen({ navigation }: Props) {
                     } />
 
                     <ProfileTile onPress={async ()=>{
+                        if(pendingTransactions.length > 0){
+                            useModalStore.getState().confirm(
+                                "Log out?",
+                                `${pendingTransactions.length} saved transaction(s) haven't been sent yet. They stay on this device, and you can sync them the next time you log in here.`,
+                                () => { logout() },
+                                "Logout",
+                            )
+                            return
+                        }
                         await logout()
                     }} title="Logout" iconComponent={
                         <LogoutSvg color={Colors.IconHoneyDew} />

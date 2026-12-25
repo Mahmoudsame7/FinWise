@@ -19,6 +19,7 @@ import MultiStoryScreen from './src/StoryExample/MultiStoryScreen';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { persistOptions, queryClient } from './src/ExpenseTracker/networking/config/queryClient';
 import NetworkStatusModal from './src/ExpenseTracker/components/Modals/NetworkStatusModal';
+import { useOutboxSync } from './src/ExpenseTracker/hooks/useOutbox';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import ModalsManager from './src/ExpenseTracker/components/Modals/ModalsManager';
 import { useThemeStore } from './src/ExpenseTracker/context/useThemeStore';
@@ -31,6 +32,9 @@ import { deleteMMKV } from 'react-native-mmkv';
 function App() {
   
   const { theme, loadTheme } = useThemeStore()
+
+  // Loads transactions that were saved while offline (automatic sync is off for now).
+  useOutboxSync()
 
   // Restore the light/dark choice saved from the Profile toggle.
   useEffect(() => {

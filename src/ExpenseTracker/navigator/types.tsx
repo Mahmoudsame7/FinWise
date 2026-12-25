@@ -4,6 +4,7 @@ export type MainTabParamList = {
   BottomTabs: undefined;
   BoardingStack: undefined;
   Notifications: undefined;
+  PendingTransactions: undefined;
   AddTransaction:undefined;
   ManageTransaction: { transaction: Transaction };
 }

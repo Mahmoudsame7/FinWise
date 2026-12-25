@@ -38,6 +38,7 @@ import SignUpScreen from "../feature/Signup/screens/Signup";
 import AccountSetupScreen from "../feature/AccountSetup/screens/AccountSetupScreen";
 import AddTransaction from "../feature/AddTransaction/screens/AddTransaction";
 import ManageTransaction from "../feature/ManageTransaction/screens/ManageTransaction";
+import PendingTransactionsScreen from "../feature/PendingTransactions/screens/PendingTransactionsScreen";
 import { useThemeStore } from "../context/useThemeStore";
 
 const Bottomtabs = createBottomTabNavigator<RootTabParamList>();
@@ -418,6 +419,12 @@ function ExpenseNavigator({}){
             <MainStackNavigator.Screen
               name="Notifications"
               component={NotificationsScreen}
+            />
+
+            {/* Opened from the sync icon in the Screen header */}
+            <MainStackNavigator.Screen
+              name="PendingTransactions"
+              component={PendingTransactionsScreen}
             />
           </>
         ) : (

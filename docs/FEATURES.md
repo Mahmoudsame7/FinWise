@@ -87,10 +87,59 @@ Status legend: ✅ working against the API · 🧪 UI only / mock data · 🚧 p
 | Screens opened offline for the first time (nothing saved) show `--` for amounts and a "Not available offline" message for lists, charts and dropdowns, then fill in when back online | ✅ | `utilities/QueryHelpers.ts` (`formatMoney`, `isWaitingForNetwork`), `components/OfflineEmptyState.tsx` |
 | Cache cleared on logout, so the next user can't see it | ✅ | `context/useTransactionStore.tsx` → `logout` |
 | Losing the connection during a token refresh doesn't log the user out | ✅ | `networking/CustomFetch.ts` |
-| Adding or editing transactions offline (saved and sent later) | 🚧 | not started: needs the backend to reject duplicate retries first |
+| Adding transactions offline: saved in an encrypted queue, sent from "Sync all", without duplicates (`id`) | ✅ | `networking/transactionOutbox.ts`, `hooks/useOutbox.ts`, `hooks/useAddTransaction.ts` |
+| Pending Transactions screen: unsent transactions, with sync all, clear all and discard one | ✅ | `feature/PendingTransactions/screens/PendingTransactionsScreen.tsx` |
+| Loading modal while "Sync all" is sending | ✅ | `components/Modals/SyncingModal.tsx` |
+| Automatic sync (launch, login, back online, foreground, after another save) | 🚧 | written but commented out for now: `hooks/useOutbox.ts`, `submitTransaction` in `networking/transactionOutbox.ts` |
+| Sync icon next to notifications that opens it, disabled when nothing is pending | ✅ | `components/PendingSyncButton.tsx` (rendered by `Screen`) |
+| Editing or deleting transactions offline | 🚧 | not started |
 
 Change `buster` in `persistOptions` whenever the shape of cached API data changes; old caches
 are then discarded instead of being read with the wrong shape.
+
+### How the transaction outbox works
+
+Save first, send second, and remove only when the server has answered for certain.
+
+```mermaid
+flowchart TD
+    tap["You tap save"] --> saved["Saved to the outbox<br/>Gets its permanent id"]
+    saved -->|Online| send["Send to the server<br/>POST with the id"]
+    saved -->|Offline| waiting["Waiting<br/>Kept with the same id"]
+    waiting -->|Sync all| send
+
+    send --> sent["Sent<br/>2xx: added now<br/>409: added before"]
+    send --> retry["Retry<br/>No answer, 401, 408, 429,<br/>or 500 and up"]
+    send --> rejected["Rejected<br/>Any other 4xx,<br/>such as 400 or 404"]
+
+    retry --> waiting
+    sent --> removed["Removed<br/>Lists and totals refresh"]
+    rejected --> stopped["Never sent again<br/>First try: error shown, removed<br/>Later try: kept, marked with the reason"]
+
+    classDef keep fill:#FAEEDA,stroke:#854F0B,color:#633806
+    classDef done fill:#EAF3DE,stroke:#3B6D11,color:#27500A
+    classDef refused fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    class waiting,retry keep
+    class sent,removed done
+    class rejected,stopped refused
+```
+
+**What sends waiting transactions:** only "Sync all" on the Pending Transactions screen. Automatic
+sync is commented out for now; when on, it also runs on app launch, login, connection back, app back
+to the foreground, and after another transaction is saved successfully.
+
+| Status | Meaning | What happens |
+|---|---|---|
+| `sent` | The server has it, now or from an earlier try | Removed from the outbox |
+| `retry` | The result is unknown, or the problem is temporary | Kept and sent again later |
+| `rejected` | The server refused it | Never sent again |
+
+- **Why retrying is safe:** the `id` is created once, before the first send, and never changes. If a
+  response is lost, the backend recognises the same `id` on the next try.
+- **During a sync:** no answer or a 401 stops the sync, because the rest would fail too. A 408, 429
+  or 500 and up only skips that transaction.
+- **Logout:** waiting transactions stay on the device and are only sent when the same user logs in
+  again.
 
 ### Why the cache is stored this way
 
